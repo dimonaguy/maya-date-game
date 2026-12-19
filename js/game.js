@@ -13,8 +13,14 @@
     2: "assets/fg/fg_bar.webp",
     3: "assets/fg/fg_outdoor_restaurant.webp"
   };
+  const STAGE_AMBIENT_MAP = {
+    1: "assets/sfx/ambient_restaurant.mp3",
+    2: "assets/sfx/ambient_bar.mp3",
+    3: "assets/sfx/ambient_restaurant.mp3"
+  };
+  const MIN_VISEME_HOLD_MS = 110;
 
-  const ASSET_V = "?v=8";
+  const ASSET_V = "?v=9";
   const mobileMq = window.matchMedia("(max-width: 768px)");
 
   function isMobileViewport() {
@@ -45,6 +51,10 @@
     slapsTaken: 0,
     goodChoices: 0,
     voiceAudio: new Audio(),
+    ambientAudio: new Audio(),
+    ambientUnlocked: false,
+    activeAmbientSrc: null,
+    spriteSwapPending: false,
     sfxCache: {},
     preloadedImages: [],
     lipsyncRaf: null,
@@ -60,6 +70,7 @@
 
   // Expose debug handle for automated QA verification
   window.__GAME_STATE__ = state;
+  window.__GAME_DEBUG__ = { setStageBg: (id) => { state.currentStage = id; setStageBg(id); playAmbientForStage(id); }, setPose: (p) => setPose(p), setMouthViseme: (v) => setMouthViseme(v) };
 
   // DOM Elements
   const el = {
@@ -250,7 +261,39 @@
     state.voiceAudio.preload = "auto";
     state.voiceAudio.setAttribute("playsinline", "");
     state.voiceAudio.setAttribute("webkit-playsinline", "");
+    state.ambientAudio.preload = "auto";
+    state.ambientAudio.loop = true;
+    state.ambientAudio.setAttribute("playsinline", "");
+    state.ambientAudio.setAttribute("webkit-playsinline", "");
   } catch (e) {}
+
+  function playAmbientForStage(stageId) {
+    const src = STAGE_AMBIENT_MAP[stageId] || STAGE_AMBIENT_MAP[1];
+    if (!src) return;
+    const fullSrc = src + ASSET_V;
+    const amb = state.ambientAudio;
+    amb.loop = true;
+    amb.muted = state.muted;
+    if (state.activeAmbientSrc !== fullSrc) {
+      state.activeAmbientSrc = fullSrc;
+      amb.src = fullSrc;
+    }
+    if (!state.muted) {
+      try {
+        const p = amb.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => { state.ambientUnlocked = true; }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+  }
+
+  function stopAmbient() {
+    try {
+      state.ambientAudio.pause();
+      state.ambientAudio.currentTime = 0;
+    } catch (e) {}
+  }
 
   function unlockAudioSync(opts = {}) {
     const primeVoice = opts.primeVoice !== false;
@@ -279,6 +322,19 @@
         if (p && typeof p.then === "function") {
           p.then(() => {
             state.audioUnlocked = true;
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+    if (!state.ambientUnlocked && !state.activeAmbientSrc) {
+      try {
+        const amb = state.ambientAudio;
+        amb.src = SILENT_WAV_URI;
+        const p2 = amb.play();
+        if (p2 && typeof p2.then === "function") {
+          p2.then(() => {
+            state.ambientUnlocked = true;
+            amb.pause();
           }).catch(() => {});
         }
       } catch (e) {}
@@ -325,6 +381,7 @@
         unlockAudioSync({ primeVoice: false });
         const retry = state.pendingAudioRetry;
         closeAudioUnlockModal();
+        if (!state.muted && state.currentStage) playAmbientForStage(state.currentStage);
         if (typeof retry === "function") retry();
       });
     }
@@ -332,6 +389,8 @@
       el.btnContinueMuted.addEventListener("click", () => {
         state.muted = true;
         state.voiceAudio.muted = true;
+        state.ambientAudio.muted = true;
+        try { state.ambientAudio.pause(); } catch (e) {}
         if (el.btnMute) el.btnMute.textContent = "🔇";
         const skip = state.pendingAudioMuteSkip;
         closeAudioUnlockModal();
@@ -341,6 +400,12 @@
     el.btnMute.addEventListener("click", () => {
       state.muted = !state.muted;
       state.voiceAudio.muted = state.muted;
+      state.ambientAudio.muted = state.muted;
+      if (state.muted) {
+        try { state.ambientAudio.pause(); } catch (e) {}
+      } else if (state.activeAmbientSrc && el.startScreen.classList.contains("hidden") && el.endScreen.classList.contains("hidden")) {
+        try { state.ambientAudio.play().catch(() => {}); } catch (e) {}
+      }
       el.btnMute.textContent = state.muted ? "🔇" : "🔊";
     });
     el.btnSubs.addEventListener("click", () => {
@@ -368,7 +433,7 @@
 
   function getStageObj(stageId) {
     const stages = (state.story && state.story.stages) || [];
-    return stages.find(s => s.id === stageId) || { id: 1, name: "בית קפה", bg: "assets/bg/bg_cafe.jpg", startNode: "L1_START" };
+    return stages.find(s => s.id === stageId) || { id: 1, name: "מסעדה", bg: "assets/bg/bg_cafe.jpg", startNode: "L1_START" };
   }
 
   function setStageBg(stageId) {
@@ -388,7 +453,7 @@
   }
 
   function getGameShareText() {
-    return "הצלחתי להיכנס לדייט עם מאיה... נראה אם תשרדו 3 שלבים (בית קפה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות! 😂👋 " + getShareUrl();
+    return "הצלחתי להיכנס לדייט עם מאיה... נראה אם תשרדו 3 שלבים (מסעדה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות! 😂👋 " + getShareUrl();
   }
 
   function getResultShareText() {
@@ -397,7 +462,7 @@
     if (state.lastEndKey === "END_GAMEOVER") {
       return "חטפתי 3 סטירות ממאיה ונפסלתי בשלב " + st.id + " (" + st.name + ") 😂👋 בואו לראות אם אתם שורדים את הדייט! " + url;
     }
-    return "שרדתי את כל 3 השלבים בדייט עם מאיה (בית קפה, בר ומסעדה בחוץ) עם " + state.lives + "/3 לבבות ו־" + state.slapsTaken + " סטירות! 😂🍷 חושבים שתעשו יותר טוב? " + url;
+    return "שרדתי את כל 3 השלבים בדייט עם מאיה (מסעדה, בר ומסעדה בחוץ) עם " + state.lives + "/3 לבבות ו־" + state.slapsTaken + " סטירות! 😂🍷 חושבים שתעשו יותר טוב? " + url;
   }
 
   function buildWaUrl(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
@@ -469,8 +534,26 @@
   function setPose(poseName, motionClass = null) {
     if (!POSES.includes(poseName)) poseName = "normal_sweet";
     state.currentPose = poseName;
-    el.sprite.src = getSpriteUrl(poseName);
-    positionMouthForPose(poseName);
+    const nextUrl = getSpriteUrl(poseName);
+    const sameUrl = el.sprite.getAttribute("src") === nextUrl;
+    if (sameUrl) {
+      state.spriteSwapPending = false;
+      positionMouthForPose(poseName);
+    } else {
+      state.spriteSwapPending = true;
+      el.mouth.classList.remove("visible");
+      el.sprite.onload = () => {
+        if (state.currentPose === poseName) {
+          positionMouthForPose(poseName);
+          state.spriteSwapPending = false;
+        }
+      };
+      el.sprite.src = nextUrl;
+      if (el.sprite.complete && el.sprite.naturalWidth > 0) {
+        positionMouthForPose(poseName);
+        state.spriteSwapPending = false;
+      }
+    }
 
     // Raise Maya above the foreground table ONLY during slap lunge
     if (el.stage) {
@@ -501,7 +584,7 @@
   }
 
   function setMouthViseme(level) {
-    if (!level || level <= 0) {
+    if (!level || level <= 0 || state.spriteSwapPending) {
       el.mouth.classList.remove("visible");
       return;
     }
@@ -541,6 +624,8 @@
       el.speakingDot.classList.remove("hidden");
 
       const timeline = isMaya && state.lipsync ? state.lipsync[clipId] : null;
+      let lastViseme = 0;
+      let lastVisemeAt = 0;
       if (!isMaya) setMouthViseme(0);
 
       function tick() {
@@ -564,9 +649,20 @@
           }
 
           if (timeline) {
+            const nowMs = performance.now();
             const idx = Math.floor(t * timeline.fps);
-            const v = idx >= 0 && idx < timeline.v.length ? timeline.v[idx] : 0;
-            setMouthViseme(v);
+            const targetV = idx >= 0 && idx < timeline.v.length ? timeline.v[idx] : 0;
+            if (targetV <= 0) {
+              lastViseme = 0;
+              lastVisemeAt = nowMs;
+              setMouthViseme(0);
+            } else if (lastViseme === 0 || (targetV !== lastViseme && (nowMs - lastVisemeAt) >= MIN_VISEME_HOLD_MS)) {
+              lastViseme = targetV;
+              lastVisemeAt = nowMs;
+              setMouthViseme(targetV);
+            } else {
+              setMouthViseme(lastViseme);
+            }
           }
         } else {
           setMouthViseme(0);
@@ -725,6 +821,7 @@
     state.pendingNextStageId = null;
     state.busy = false;
     setStageBg(1);
+    playAmbientForStage(1);
 
     el.startScreen.classList.add("hidden");
     el.endScreen.classList.add("hidden");
@@ -894,6 +991,7 @@
     stopVoice();
     el.stageClearScreen.classList.add("hidden");
     setStageBg(nextId);
+    playAmbientForStage(nextId);
     state.paranoia = nextId === 2 ? 30 : 35;
     updateParanoia(0);
     const nextSt = getStageObj(nextId);
@@ -903,6 +1001,7 @@
   async function showEnding(endKey) {
     clearDynamicTimers();
     hidePovHand();
+    stopAmbient();
     state.lastEndKey = endKey;
     const ending = state.story.endings[endKey];
     const stObj = getStageObj(state.currentStage);

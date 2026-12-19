@@ -16,12 +16,12 @@
     "heightPct": 9.231
   },
   "suspicious": {
-    "leftPct": 51.0,
-    "topPct": 38.7,
-    "widthPct": 18.8,
+    "leftPct": 50.6,
+    "topPct": 38.9,
+    "widthPct": 19.2,
     "angle": -5.5,
     "mood": "tense",
-    "heightPct": 8.677
+    "heightPct": 8.862
   },
   "jealous": {
     "leftPct": 49.8,
@@ -34,10 +34,10 @@
   "crazy": {
     "leftPct": 51.2,
     "topPct": 39.2,
-    "widthPct": 23.2,
+    "widthPct": 21.8,
     "angle": -9.0,
     "mood": "sweet",
-    "heightPct": 10.708
+    "heightPct": 10.062
   },
   "offended": {
     "leftPct": 50.8,
@@ -57,11 +57,11 @@
   },
   "nervous_laugh": {
     "leftPct": 51.8,
-    "topPct": 37.9,
-    "widthPct": 23.2,
+    "topPct": 37.7,
+    "widthPct": 22.2,
     "angle": -9.5,
     "mood": "sweet",
-    "heightPct": 10.708
+    "heightPct": 10.246
   },
   "flirty_smug": {
     "leftPct": 52.1,
