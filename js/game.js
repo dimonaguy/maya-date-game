@@ -20,7 +20,7 @@
   };
   const MIN_VISEME_HOLD_MS = 110;
 
-  const ASSET_V = "?v=9";
+  const ASSET_V = "?v=10";
   const mobileMq = window.matchMedia("(max-width: 768px)");
 
   function isMobileViewport() {
