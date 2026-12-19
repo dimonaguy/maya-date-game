@@ -19,13 +19,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
 </head>
 <body>
   <div id="game-root" class="game-root">
     <!-- Dynamic Stage POV Background (behind Maya) -->
     <div id="scene-bg-wrap" class="scene-layer-wrap scene-bg-wrap" aria-hidden="true">
-      <img id="bg-img" class="scene-img" src="assets/bg/bg_cafe.jpg?v=7" alt="" draggable="false" />
+      <img id="bg-img" class="scene-img" src="assets/bg/bg_cafe.jpg?v=8" alt="" draggable="false" />
     </div>
     <div class="bg-vignette"></div>
 
@@ -39,7 +39,7 @@
 
     <!-- Foreground Table & Candle Overlay (locked pixel-for-pixel to BG, in front of Maya) -->
     <div id="scene-fg-wrap" class="scene-layer-wrap scene-fg-wrap" aria-hidden="true">
-      <img id="fg-img" class="scene-img" src="assets/fg/fg_cafe.webp?v=7" alt="" draggable="false" />
+      <img id="fg-img" class="scene-img" src="assets/fg/fg_cafe.webp?v=8" alt="" draggable="false" />
     </div>
 
     <!-- Red Video-Game Damage Flash Overlay -->
@@ -88,7 +88,7 @@
 
     <!-- First-Person POV Male Foreground Hand Gesture -->
     <div id="pov-hand-layer" class="pov-hand-layer" aria-hidden="true">
-      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png?v=7" alt="" draggable="false" />
+      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png?v=8" alt="" draggable="false" />
     </div>
 
     <!-- Bottom Dialogue & Choices Panel -->
@@ -105,7 +105,7 @@
 
     <!-- Subtle Side Creator Credit Banner -->
     <a id="creator-banner" class="creator-banner" href="https://www.instagram.com/netanel_hasson/" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="By Netanel Hasson on Instagram">
-      <img class="creator-avatar" src="assets/creator_avatar.webp?v=7" alt="Netanel Hasson" width="26" height="26" draggable="false" />
+      <img class="creator-avatar" src="assets/creator_avatar.webp?v=8" alt="Netanel Hasson" width="26" height="26" draggable="false" />
       <span class="creator-text">By Netanel Hasson</span>
     </a>
 
@@ -178,8 +178,20 @@
         </div>
       </div>
     </div>
+    <!-- Blocked-Audio Permission Prompt Modal -->
+    <div id="audio-unlock-modal" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="audio-unlock-title">
+      <div class="title-card audio-unlock-card">
+        <div class="audio-unlock-icon" aria-hidden="true">🔇</div>
+        <div class="title-badge">אישור שמע בדפדפן</div>
+        <h2 id="audio-unlock-title" class="game-title audio-unlock-title">הדפדפן חסם את השמע</h2>
+        <p class="game-subtitle audio-unlock-desc">כדי לשמוע את הקול של מאיה ואת התגובות שלה בזמן הדייט, צריך ללחוץ כאן כדי לאשר לדפדפן להפעיל שמע.</p>
+        <button id="btn-unlock-audio" class="primary-btn" type="button">🔊 אפשר שמע והמשך</button>
+        <p class="audio-unlock-note">📱 משתמשי אייפון: ודאו שכפתור השקט בצד המכשיר אינו מופעל.</p>
+        <button id="btn-continue-muted" class="audio-continue-muted-btn" type="button">המשך בלי שמע (עם כתוביות)</button>
+      </div>
+    </div>
   </div>
 
-  <script src="js/game.js?v=7"></script>
+  <script src="js/game.js?v=8"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
     "nervous_laugh", "flirty_smug", "leaning_close", "eye_roll"
   ];
   const PRIORITY_POSES = ["normal_sweet", "normal_talk", "suspicious", "flirty_smug", "nervous_laugh"];
-  const MOUTHS = ["v1", "v2", "v3", "v4", "v5"];
+  const MOUTHS = ["s1", "s2", "s3", "s4", "t1", "t2", "t3", "t4"];
   const HANDS = ["hand_calm", "hand_explain", "hand_shrug"];
   const STAGE_FG_MAP = {
     1: "assets/fg/fg_cafe.webp",
@@ -14,7 +14,7 @@
     3: "assets/fg/fg_outdoor_restaurant.webp"
   };
 
-  const ASSET_V = "?v=7";
+  const ASSET_V = "?v=8";
   const mobileMq = window.matchMedia("(max-width: 768px)");
 
   function isMobileViewport() {
@@ -51,7 +51,11 @@
     activeClipId: null,
     idleTimer: null,
     hesitationTimer: null,
-    walkbackTriggered: false
+    walkbackTriggered: false,
+    audioCtx: null,
+    audioUnlocked: false,
+    pendingAudioRetry: null,
+    pendingAudioMuteSkip: null
   };
 
   // Expose debug handle for automated QA verification
@@ -113,7 +117,10 @@
     btnCloseShare: document.getElementById("btn-close-share"),
     btnModalWa: document.getElementById("btn-modal-wa"),
     btnModalFb: document.getElementById("btn-modal-fb"),
-    btnModalCopy: document.getElementById("btn-modal-copy")
+    btnModalCopy: document.getElementById("btn-modal-copy"),
+    audioUnlockModal: document.getElementById("audio-unlock-modal"),
+    btnUnlockAudio: document.getElementById("btn-unlock-audio"),
+    btnContinueMuted: document.getElementById("btn-continue-muted")
   };
 
   let dataReady = null;
@@ -236,19 +243,101 @@
     }
   }
 
+
+  const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+  try {
+    state.voiceAudio.preload = "auto";
+    state.voiceAudio.setAttribute("playsinline", "");
+    state.voiceAudio.setAttribute("webkit-playsinline", "");
+  } catch (e) {}
+
+  function unlockAudioSync(opts = {}) {
+    const primeVoice = opts.primeVoice !== false;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!state.audioCtx) state.audioCtx = new AC();
+        if (state.audioCtx.state === "suspended") {
+          state.audioCtx.resume().catch(() => {});
+        }
+        try {
+          const buf = state.audioCtx.createBuffer(1, 1, 22050);
+          const src = state.audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(state.audioCtx.destination);
+          src.start(0);
+        } catch (e) {}
+      }
+    } catch (e) {}
+
+    if (primeVoice && !state.audioUnlocked && !state.activeClipId) {
+      try {
+        const a = state.voiceAudio;
+        a.src = SILENT_WAV_URI;
+        const p = a.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            state.audioUnlocked = true;
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+  }
+
+  function openAudioUnlockModal(onRetry, onMuteSkip) {
+    state.pendingAudioRetry = onRetry;
+    state.pendingAudioMuteSkip = onMuteSkip;
+    if (el.audioUnlockModal) el.audioUnlockModal.classList.remove("hidden");
+  }
+
+  function closeAudioUnlockModal() {
+    state.pendingAudioRetry = null;
+    state.pendingAudioMuteSkip = null;
+    if (el.audioUnlockModal) el.audioUnlockModal.classList.add("hidden");
+  }
+
+  function isAudioBlockedError(err) {
+    if (!err) return false;
+    const name = String(err.name || "");
+    const msg = String(err.message || "");
+    return name === "NotAllowedError" || name === "AbortError" || /notallowed|user didn't interact|play() failed/i.test(msg);
+  }
+
   function bindUI() {
     el.btnStart.addEventListener("click", () => {
+      unlockAudioSync({ primeVoice: !state.story });
       try { playSfx("click"); } catch (e) {}
       safeStartGame();
     });
     el.btnPlayAgain.addEventListener("click", () => {
+      unlockAudioSync({ primeVoice: !state.story });
       try { playSfx("click"); } catch (e) {}
       safeStartGame();
     });
     el.btnRestart.addEventListener("click", () => {
+      unlockAudioSync({ primeVoice: !state.story });
       try { playSfx("click"); } catch (e) {}
       safeStartGame();
     });
+    if (el.btnUnlockAudio) {
+      el.btnUnlockAudio.addEventListener("click", () => {
+        unlockAudioSync({ primeVoice: false });
+        const retry = state.pendingAudioRetry;
+        closeAudioUnlockModal();
+        if (typeof retry === "function") retry();
+      });
+    }
+    if (el.btnContinueMuted) {
+      el.btnContinueMuted.addEventListener("click", () => {
+        state.muted = true;
+        state.voiceAudio.muted = true;
+        if (el.btnMute) el.btnMute.textContent = "🔇";
+        const skip = state.pendingAudioMuteSkip;
+        closeAudioUnlockModal();
+        if (typeof skip === "function") skip();
+      });
+    }
     el.btnMute.addEventListener("click", () => {
       state.muted = !state.muted;
       state.voiceAudio.muted = state.muted;
@@ -418,10 +507,8 @@
     }
     const cfg = state.mouthConfig && state.mouthConfig[state.currentPose];
     const isTense = cfg && cfg.mood === "tense";
-    let key = "v1";
-    if (level === 1) key = isTense ? "v5" : "v1";
-    else if (level === 2) key = isTense ? "v4" : "v2";
-    else key = isTense ? "v4" : "v3";
+    const lvl = Math.max(1, Math.min(4, Math.round(level)));
+    const key = (isTense ? "t" : "s") + lvl;
 
     const targetSrc = "assets/mouths/mouth_" + key + ".png" + ASSET_V;
     if (!el.mouth.getAttribute("src") || el.mouth.getAttribute("src") !== targetSrc) {
@@ -498,11 +585,40 @@
       audio.addEventListener("ended", finish);
       audio.addEventListener("error", finish);
 
-      audio.play().then(() => {
-        state.lipsyncRaf = requestAnimationFrame(tick);
-      }).catch(() => {
-        finish();
-      });
+      const startPlayback = () => {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            state.audioUnlocked = true;
+            state.lipsyncRaf = requestAnimationFrame(tick);
+          }).catch((err) => {
+            if (!state.muted && isAudioBlockedError(err)) {
+              openAudioUnlockModal(
+                () => {
+                  try { audio.currentTime = 0; } catch (e) {}
+                  audio.muted = state.muted;
+                  const p2 = audio.play();
+                  if (p2 && typeof p2.then === "function") {
+                    p2.then(() => {
+                      state.audioUnlocked = true;
+                      state.lipsyncRaf = requestAnimationFrame(tick);
+                    }).catch(() => finish());
+                  } else {
+                    state.lipsyncRaf = requestAnimationFrame(tick);
+                  }
+                },
+                () => finish()
+              );
+            } else {
+              finish();
+            }
+          });
+        } else {
+          state.lipsyncRaf = requestAnimationFrame(tick);
+        }
+      };
+
+      startPlayback();
     });
   }
 

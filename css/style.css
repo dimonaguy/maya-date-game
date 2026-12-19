@@ -299,9 +299,9 @@ html, body {
 
 .character-rig {
   position: relative;
-  height: min(74dvh, 630px);
+  height: min(76dvh, 720px);
   aspect-ratio: 864 / 1152;
-  margin-bottom: 10dvh;
+  margin-bottom: 17dvh;
   margin-left: 5%;
   transform-origin: 50% 88%;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -807,8 +807,8 @@ html, body {
     font-size: 0.92rem;
   }
   .character-rig {
-    height: min(64dvh, 520px);
-    margin-bottom: 16dvh;
+    height: min(66dvh, 560px);
+    margin-bottom: 21dvh;
     margin-left: 3%;
   }
   .pov-hand-layer {
@@ -1024,4 +1024,47 @@ html, body {
     padding: 10px 12px;
     font-size: 0.94rem;
   }
+}
+
+/* Blocked-Audio Permission Prompt */
+#audio-unlock-modal {
+  z-index: 95;
+}
+.audio-unlock-card {
+  max-width: 460px;
+  padding: 28px 24px 22px;
+  text-align: center;
+}
+.audio-unlock-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.audio-unlock-title {
+  font-size: clamp(1.65rem, 5vw, 2.1rem) !important;
+  margin-bottom: 10px !important;
+}
+.audio-unlock-desc {
+  font-size: clamp(1.02rem, 2.6vw, 1.15rem) !important;
+  margin-bottom: 18px !important;
+}
+.audio-unlock-note {
+  margin: 12px 0 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(255, 246, 234, 0.78);
+}
+.audio-continue-muted-btn {
+  margin-top: 6px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 246, 234, 0.65);
+  font-family: inherit;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+.audio-continue-muted-btn:hover {
+  color: var(--cream);
 }
