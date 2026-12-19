@@ -1,0 +1,90 @@
+{
+  "normal_sweet": {
+    "leftPct": 49.306,
+    "topPct": 37.153,
+    "widthPct": 20.38,
+    "heightPct": 8.181,
+    "angle": -8,
+    "mood": "sweet"
+  },
+  "normal_talk": {
+    "leftPct": 50.579,
+    "topPct": 37.24,
+    "widthPct": 19.722,
+    "heightPct": 8.181,
+    "angle": -8,
+    "mood": "sweet"
+  },
+  "suspicious": {
+    "leftPct": 50.694,
+    "topPct": 39.062,
+    "widthPct": 18.079,
+    "heightPct": 7.389,
+    "angle": -6,
+    "mood": "tense"
+  },
+  "jealous": {
+    "leftPct": 50.231,
+    "topPct": 41.233,
+    "widthPct": 16.106,
+    "heightPct": 6.861,
+    "angle": -5,
+    "mood": "tense"
+  },
+  "crazy": {
+    "leftPct": 51.157,
+    "topPct": 40.104,
+    "widthPct": 22.023,
+    "heightPct": 9.236,
+    "angle": -9,
+    "mood": "sweet"
+  },
+  "offended": {
+    "leftPct": 50.579,
+    "topPct": 38.542,
+    "widthPct": 16.106,
+    "heightPct": 7.389,
+    "angle": -4,
+    "mood": "tense"
+  },
+  "slap": {
+    "leftPct": 51.736,
+    "topPct": 40.278,
+    "widthPct": 16.435,
+    "heightPct": 7.653,
+    "angle": -5,
+    "mood": "tense"
+  },
+  "nervous_laugh": {
+    "leftPct": 51.389,
+    "topPct": 37.76,
+    "widthPct": 21.037,
+    "heightPct": 8.444,
+    "angle": -11,
+    "mood": "sweet"
+  },
+  "flirty_smug": {
+    "leftPct": 51.505,
+    "topPct": 36.458,
+    "widthPct": 18.736,
+    "heightPct": 7.389,
+    "angle": -16,
+    "mood": "sweet"
+  },
+  "leaning_close": {
+    "leftPct": 50.116,
+    "topPct": 44.358,
+    "widthPct": 15.449,
+    "heightPct": 6.597,
+    "angle": -3,
+    "mood": "tense"
+  },
+  "eye_roll": {
+    "leftPct": 50.231,
+    "topPct": 37.934,
+    "widthPct": 15.778,
+    "heightPct": 6.597,
+    "angle": -12,
+    "mood": "tense"
+  }
+}

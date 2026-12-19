@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>הדייט עם מאיה — סימולציית דייט קומית</title>
+  <meta name="description" content="היא נראית חמודה ונורמלית לגמרי... רוב הזמן. תצליחו לשרוד 3 שלבים (בית קפה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="הדייט עם מאיה — סימולציית דייט POV" />
+  <meta property="og:description" content="3 שלבים, 3 חיים ומאיה אחת קצת יותר מדי אינטנסיבית. תצליחו לשרוד את הדייט בלי לחטוף 3 סטירות?" />
+  <meta property="og:image" content="assets/bg/og_preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍷</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6" />
+</head>
+<body>
+  <div id="game-root" class="game-root">
+    <!-- Dynamic Stage POV Background -->
+    <div id="bg-layer" class="bg-layer"></div>
+    <div class="bg-vignette"></div>
+
+    <!-- Red Video-Game Damage Flash Overlay -->
+    <div id="damage-flash" class="damage-flash" aria-hidden="true"></div>
+    <div id="slap-impact-badge" class="slap-impact-badge" aria-hidden="true">💥 סטירה!</div>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-right">
+        <div id="hearts-box" class="hearts-box" aria-label="חיים">
+          <span class="heart" data-idx="0">❤️</span>
+          <span class="heart" data-idx="1">❤️</span>
+          <span class="heart" data-idx="2">❤️</span>
+        </div>
+        <div id="stage-pill" class="stage-pill">שלב 1/3 · בית קפה · 1/5</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="paranoia-wrap">
+          <div class="paranoia-header">
+            <span class="paranoia-label">מד פרנויה</span>
+            <span id="paranoia-status" class="paranoia-status">רגועה יחסית</span>
+          </div>
+          <div class="paranoia-track">
+            <div id="paranoia-fill" class="paranoia-fill" style="width: 25%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-left">
+        <button id="btn-share" class="icon-btn share-hud-btn" title="שתף את המשחק" aria-label="שתף">🔗</button>
+        <button id="btn-mute" class="icon-btn" title="השתק / הפעל קול" aria-label="קול">🔊</button>
+        <button id="btn-subs" class="icon-btn active" title="כתוביות" aria-label="כתוביות">💬</button>
+        <button id="btn-restart" class="icon-btn" title="התחל מחדש" aria-label="התחל מחדש">↺</button>
+      </div>
+    </header>
+
+    <!-- Character Stage (POV across the table) -->
+    <main id="stage" class="stage">
+      <div id="character-rig" class="character-rig idle-breathe">
+        <img id="maya-sprite" class="maya-sprite" src="assets/sprites/maya_normal_sweet.png" alt="מאיה" draggable="false" />
+        <img id="mouth-overlay" class="mouth-overlay" src="assets/mouths/mouth_v1.png" alt="" draggable="false" />
+      </div>
+
+      <!-- Floating Reaction Toast -->
+      <div id="reaction-toast" class="reaction-toast hidden"></div>
+
+      <!-- POV Inner Thought Bubble -->
+      <div id="thought-bubble" class="thought-bubble hidden">
+        <span class="thought-icon">💭</span>
+        <span id="thought-text"></span>
+      </div>
+    </main>
+
+    <!-- First-Person POV Male Foreground Hand Gesture -->
+    <div id="pov-hand-layer" class="pov-hand-layer" aria-hidden="true">
+      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png" alt="" draggable="false" />
+    </div>
+
+    <!-- Bottom Dialogue & Choices Panel -->
+    <section id="bottom-panel" class="bottom-panel hidden">
+      <div id="dialogue-box" class="dialogue-box">
+        <div class="speaker-row">
+          <span id="speaker-name" class="speaker-name">מאיה</span>
+          <span id="speaking-dot" class="speaking-dot hidden">● מדברת...</span>
+        </div>
+        <p id="dialogue-text" class="dialogue-text"></p>
+      </div>
+      <div id="choices-container" class="choices-container"></div>
+    </section>
+
+    <!-- Start Title Overlay -->
+    <div id="start-screen" class="overlay-screen">
+      <div class="title-card">
+        <div class="title-badge">סימולציית דייט POV</div>
+        <h1 class="game-title">הדייט עם מאיה</h1>
+        <p class="game-subtitle">
+          היא נראית חמודה ונורמלית לגמרי... רוב הזמן.<br />
+          תצליח לשרוד 3 שלבים בלי לחטוף 3 סטירות?
+        </p>
+        <div class="rules-pills">
+          <span>❤️ 3 חיים</span>
+          <span>🎭 3 שלבים</span>
+          <span>🎙️ דיבוב דו-כיווני</span>
+          <span>⚠️ היזהר ממלכודות</span>
+        </div>
+        <button id="btn-start" class="primary-btn">בוא נתחיל את הדייט 🍷</button>
+        <div class="start-footer-row">
+          <p class="audio-hint">🔊 מומלץ לשחק עם קול פתוח</p>
+          <button id="btn-start-share" class="secondary-share-btn" type="button">🔗 שתף את המשחק</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage-Clear Transition Overlay -->
+    <div id="stage-clear-screen" class="overlay-screen hidden">
+      <div class="title-card stage-clear-card">
+        <div id="stage-clear-badge" class="title-badge">שלב הושלם!</div>
+        <h2 id="stage-clear-title" class="game-title">עברת את שלב 1! ☕</h2>
+        <p id="stage-clear-subtitle" class="game-subtitle"></p>
+        <div id="stage-clear-quote" class="end-quote"></div>
+        <div id="stage-clear-stats" class="rules-pills"></div>
+        <button id="btn-next-stage" class="primary-btn">ממשיכים לשלב הבא 🍸</button>
+      </div>
+    </div>
+
+    <!-- Ending / Game Over Overlay -->
+    <div id="end-screen" class="overlay-screen hidden">
+      <div class="title-card end-card">
+        <div id="end-badge" class="title-badge">סוף הדייט</div>
+        <h2 id="end-title" class="game-title"></h2>
+        <p id="end-subtitle" class="game-subtitle"></p>
+        <div id="end-quote" class="end-quote"></div>
+        <div id="end-stats" class="rules-pills"></div>
+        <div class="end-share-box">
+          <div class="share-label">שתפו את התוצאה עם חברים:</div>
+          <div class="share-btn-row">
+            <a id="btn-end-wa" class="share-btn share-wa" href="#" target="_blank" rel="noopener noreferrer">💬 שתף ב־WhatsApp</a>
+            <a id="btn-end-fb" class="share-btn share-fb" href="#" target="_blank" rel="noopener noreferrer">📘 שתף בפייסבוק</a>
+            <button id="btn-end-copy" class="share-btn share-copy" type="button">📋 העתק תוצאה</button>
+          </div>
+        </div>
+        <button id="btn-play-again" class="primary-btn">צא איתה שוב (אם יש לך אומץ) ↺</button>
+      </div>
+    </div>
+
+    <!-- Share Game Modal -->
+    <div id="share-modal" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="title-card share-card">
+        <button id="btn-close-share" class="modal-close-btn" type="button" aria-label="סגור">✕</button>
+        <div class="title-badge">שיתוף משחק</div>
+        <h2 id="share-modal-title" class="game-title">אתגר את החברים! 😂</h2>
+        <p class="game-subtitle">שלחו להם קישור ונראה אם הם שורדים 3 שלבים עם מאיה בלי לחטוף 3 סטירות.</p>
+        <div class="share-btn-stack">
+          <a id="btn-modal-wa" class="share-btn share-wa" href="#" target="_blank" rel="noopener noreferrer">💬 שיתוף ב־WhatsApp</a>
+          <a id="btn-modal-fb" class="share-btn share-fb" href="#" target="_blank" rel="noopener noreferrer">📘 שיתוף בפייסבוק</a>
+          <button id="btn-modal-copy" class="share-btn share-copy" type="button">📋 העתק קישור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/game.js?v=6"></script>
+</body>
+</html>
