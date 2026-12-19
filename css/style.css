@@ -5,8 +5,8 @@
   --gold: #f5c368;
   --player-accent: #6be4ff;
   --cream: #fff6ea;
-  --panel-bg: rgba(20, 11, 16, 0.88);
-  --panel-border: rgba(245, 195, 104, 0.35);
+  --panel-bg: rgba(20, 11, 16, 0.9);
+  --panel-border: rgba(245, 195, 104, 0.38);
   --danger: #ff2e4c;
   --safe: #3bd688;
 }
@@ -55,16 +55,33 @@ html, body {
   85% { transform: translate(-4px, 2px) rotate(-0.3deg); }
 }
 
-/* Background POV */
-.bg-layer {
+/* Stacked Scene Layers: BG (behind Maya) and FG Table+Candle (in front of Maya)
+   Identical inset, object-fit, object-position, and zoom-tense transform lock them pixel-for-pixel! */
+.scene-layer-wrap {
   position: absolute;
   inset: -16px;
-  background: url('../assets/bg/bg_cafe.jpg') center center / cover no-repeat;
-  z-index: 0;
+  pointer-events: none;
   transition: transform 0.65s ease, filter 0.4s ease;
+  will-change: transform;
 }
 
-.game-root.zoom-tense .bg-layer {
+.scene-bg-wrap {
+  z-index: 0;
+}
+
+.scene-fg-wrap {
+  z-index: 12;
+}
+
+.scene-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% bottom;
+}
+
+.game-root.zoom-tense .scene-layer-wrap {
   transform: scale(1.06);
   filter: brightness(0.84) contrast(1.06);
 }
@@ -72,7 +89,7 @@ html, body {
 .bg-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%, transparent 38%, rgba(10, 4, 8, 0.72) 100%);
+  background: radial-gradient(circle at 50% 42%, transparent 38%, rgba(10, 4, 8, 0.7) 100%);
   z-index: 1;
   pointer-events: none;
 }
@@ -106,7 +123,7 @@ html, body {
   z-index: 55;
   pointer-events: none;
   opacity: 0;
-  font-size: clamp(2rem, 7vw, 3.6rem);
+  font-size: clamp(2.2rem, 7.5vw, 3.8rem);
   font-weight: 800;
   color: #fff;
   text-shadow: 0 4px 0 #990018, 0 0 24px rgba(255, 30, 50, 0.95);
@@ -124,33 +141,33 @@ html, body {
   100% { opacity: 0; transform: translate(-50%, -68%) scale(0.95) rotate(0deg); }
 }
 
-/* Top HUD */
+/* Top HUD — enlarged & clear */
 .hud {
   position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  background: linear-gradient(180deg, rgba(16, 8, 12, 0.88) 0%, rgba(16, 8, 12, 0.25) 100%);
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(16, 8, 12, 0.9) 0%, rgba(16, 8, 12, 0.25) 100%);
   flex-shrink: 0;
 }
 
 .hud-right, .hud-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .hearts-box {
   display: flex;
   gap: 4px;
-  background: rgba(25, 12, 18, 0.82);
+  background: rgba(25, 12, 18, 0.85);
   border: 1px solid var(--panel-border);
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
 .heart {
@@ -176,12 +193,12 @@ html, body {
 }
 
 .stage-pill {
-  background: rgba(125, 25, 53, 0.88);
-  border: 1px solid rgba(245, 195, 104, 0.45);
+  background: rgba(125, 25, 53, 0.9);
+  border: 1px solid rgba(245, 195, 104, 0.5);
   color: var(--gold);
   font-weight: 700;
-  font-size: 0.86rem;
-  padding: 5px 11px;
+  font-size: 1.04rem;
+  padding: 6px 14px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -189,27 +206,28 @@ html, body {
 /* Paranoia Meter */
 .hud-center {
   flex: 1;
-  max-width: 240px;
-  min-width: 110px;
+  max-width: 295px;
+  min-width: 130px;
 }
 
 .paranoia-wrap {
-  background: rgba(20, 10, 15, 0.82);
+  background: rgba(20, 10, 15, 0.85);
   border: 1px solid var(--panel-border);
   border-radius: 12px;
-  padding: 5px 9px;
+  padding: 6px 11px;
 }
 
 .paranoia-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72rem;
-  margin-bottom: 4px;
+  font-size: 0.92rem;
+  margin-bottom: 5px;
+  gap: 8px;
 }
 
 .paranoia-label {
-  color: rgba(255, 246, 234, 0.78);
+  color: rgba(255, 246, 234, 0.84);
   font-weight: 600;
 }
 
@@ -220,9 +238,9 @@ html, body {
 
 .paranoia-track {
   width: 100%;
-  height: 7px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
 }
 
@@ -239,13 +257,13 @@ html, body {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--panel-border);
-  background: rgba(22, 11, 16, 0.82);
+  background: rgba(22, 11, 16, 0.85);
   color: var(--cream);
-  font-size: 1rem;
+  font-size: 1.05rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -262,28 +280,32 @@ html, body {
   opacity: 0.45;
 }
 
-/* Character Stage — ENLARGED Maya POV presence */
+/* Character Stage — anchored to viewport so Maya ALWAYS stays seated behind the table */
 .stage {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 10;
-  flex: 1;
-  min-height: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
   pointer-events: none;
+}
+
+/* During slap lunge, Maya reaches across the table in front of the foreground overlay */
+.stage.slap-above-table {
+  z-index: 16;
 }
 
 .character-rig {
   position: relative;
-  height: min(74dvh, 660px);
-  max-height: calc(100% + 140px);
+  height: min(74dvh, 630px);
   aspect-ratio: 864 / 1152;
+  margin-bottom: 10dvh;
+  margin-left: 5%;
   transform-origin: 50% 88%;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
-  margin-bottom: -110px;
 }
 
 .maya-sprite {
@@ -291,7 +313,7 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.58));
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.52));
 }
 
 .mouth-overlay {
@@ -306,7 +328,16 @@ html, body {
   opacity: 1;
 }
 
-/* POV Male Foreground Hand Gesture Layer — anchored flush to the very bottom edge, in the bottom corners */
+/* Floating Stage UI Layer (above table foreground) */
+.stage-ui-layer {
+  position: relative;
+  z-index: 22;
+  flex: 1;
+  min-height: 0;
+  pointer-events: none;
+}
+
+/* POV Male Foreground Hand Gesture Layer */
 .pov-hand-layer {
   position: absolute;
   bottom: 0;
@@ -404,22 +435,23 @@ html, body {
   100% { transform: scale(1.02) translateY(0) rotate(0deg); }
 }
 
-/* Reaction Toast & POV Thought Bubble */
+/* Reaction Toast & POV Thought Bubble — enlarged for readability */
 .reaction-toast {
   position: absolute;
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(20, 10, 15, 0.92);
-  border: 1px solid var(--gold);
+  background: rgba(20, 10, 15, 0.94);
+  border: 1.5px solid var(--gold);
   color: var(--cream);
-  padding: 6px 14px;
+  padding: 8px 18px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 1.12rem;
   font-weight: 700;
   z-index: 25;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
   animation: fadeSlideDown 0.28s ease;
+  white-space: nowrap;
 }
 
 @keyframes fadeSlideDown {
@@ -429,20 +461,21 @@ html, body {
 
 .thought-bubble {
   position: absolute;
-  bottom: 10px;
-  right: 16px;
-  max-width: min(320px, 84vw);
-  background: rgba(255, 248, 238, 0.95);
+  bottom: 12px;
+  right: 18px;
+  max-width: min(390px, 88vw);
+  background: rgba(255, 248, 238, 0.96);
   color: #2b151e;
-  padding: 7px 13px;
-  border-radius: 16px 16px 4px 16px;
-  font-size: 0.84rem;
+  padding: 9px 15px;
+  border-radius: 18px 18px 4px 18px;
+  font-size: 1.06rem;
+  line-height: 1.38;
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   border: 2px solid #d49e52;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   z-index: 22;
   animation: popIn 0.3s ease;
 }
@@ -452,46 +485,46 @@ html, body {
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Bottom Dialogue & Choices Panel */
+/* Bottom Dialogue & Choices Panel — enlarged in-date texts */
 .bottom-panel {
   position: relative;
   z-index: 25;
   width: 100%;
-  max-width: 780px;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 0 12px 12px;
+  padding: 0 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   flex-shrink: 0;
 }
 
 .dialogue-box {
   background: var(--panel-bg);
   border: 1.5px solid var(--panel-border);
-  border-radius: 16px;
-  padding: 11px 15px;
+  border-radius: 18px;
+  padding: 13px 18px;
   backdrop-filter: blur(8px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.58);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .dialogue-box.player-speaking {
   border-color: rgba(107, 228, 255, 0.65);
-  background: rgba(14, 24, 34, 0.92);
+  background: rgba(14, 24, 34, 0.93);
 }
 
 .speaker-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .speaker-name {
   color: var(--gold);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 1.22rem;
 }
 
 .dialogue-box.player-speaking .speaker-name {
@@ -499,7 +532,7 @@ html, body {
 }
 
 .speaking-dot {
-  font-size: 0.78rem;
+  font-size: 0.98rem;
   color: #ff8aa8;
   font-weight: 600;
   animation: pulseDot 1s infinite;
@@ -516,8 +549,8 @@ html, body {
 
 .dialogue-text {
   margin: 0;
-  font-size: clamp(0.94rem, 2.3vw, 1.08rem);
-  line-height: 1.44;
+  font-size: clamp(1.16rem, 2.7vw, 1.38rem);
+  line-height: 1.45;
   color: var(--cream);
   min-height: 1.45em;
 }
@@ -525,23 +558,24 @@ html, body {
 .choices-container {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
 .choice-btn {
   width: 100%;
   text-align: right;
   font-family: inherit;
-  font-size: clamp(0.9rem, 2.1vw, 1rem);
+  font-size: clamp(1.08rem, 2.5vw, 1.24rem);
+  line-height: 1.35;
   font-weight: 600;
   color: var(--cream);
   background: linear-gradient(135deg, rgba(58, 18, 34, 0.94), rgba(34, 14, 24, 0.96));
-  border: 1.5px solid rgba(245, 195, 104, 0.45);
-  border-radius: 13px;
-  padding: 10px 14px;
+  border: 1.5px solid rgba(245, 195, 104, 0.48);
+  border-radius: 14px;
+  padding: 12px 16px;
   cursor: pointer;
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
 }
 
 .choice-btn:hover:not(:disabled) {
@@ -566,6 +600,54 @@ html, body {
   cursor: default;
 }
 
+/* Subtle Side Creator Credit Banner ("By Netanel Hasson") */
+.creator-banner {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  background: rgba(18, 10, 15, 0.62);
+  border: 1px solid rgba(245, 195, 104, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 246, 234, 0.88);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  opacity: 0.82;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.creator-banner:hover {
+  opacity: 1;
+  background: rgba(34, 14, 24, 0.88);
+  border-color: rgba(245, 195, 104, 0.68);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.creator-avatar {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(245, 195, 104, 0.55);
+  flex-shrink: 0;
+}
+
+.creator-text {
+  white-space: nowrap;
+  line-height: 1;
+}
+
 /* Overlays (Start & End) */
 .overlay-screen {
   position: absolute;
@@ -579,9 +661,13 @@ html, body {
   padding: 16px;
 }
 
+#share-modal {
+  z-index: 48;
+}
+
 .title-card {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   background: linear-gradient(180deg, rgba(36, 14, 24, 0.96), rgba(18, 9, 14, 0.98));
   border: 2px solid var(--gold);
   border-radius: 22px;
@@ -596,15 +682,15 @@ html, body {
   color: var(--gold);
   border: 1px solid rgba(245, 195, 104, 0.45);
   border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 0.82rem;
+  padding: 5px 15px;
+  font-size: 0.92rem;
   font-weight: 700;
   margin-bottom: 10px;
 }
 
 .game-title {
   margin: 0 0 10px;
-  font-size: clamp(1.8rem, 6vw, 2.35rem);
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
   font-weight: 800;
   color: var(--cream);
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
@@ -612,9 +698,9 @@ html, body {
 
 .game-subtitle {
   margin: 0 0 16px;
-  font-size: 1rem;
+  font-size: 1.08rem;
   line-height: 1.5;
-  color: rgba(255, 246, 234, 0.86);
+  color: rgba(255, 246, 234, 0.88);
 }
 
 .rules-pills {
@@ -628,16 +714,16 @@ html, body {
 .rules-pills span {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
 .primary-btn {
   width: 100%;
   font-family: inherit;
-  font-size: 1.12rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: #1d0911;
   background: linear-gradient(135deg, #ffd480, #f0a83e);
@@ -656,57 +742,74 @@ html, body {
 
 .audio-hint {
   margin: 12px 0 0;
-  font-size: 0.82rem;
-  color: rgba(255, 246, 234, 0.65);
+  font-size: 0.88rem;
+  color: rgba(255, 246, 234, 0.68);
 }
 
 .end-quote {
   background: rgba(255, 255, 255, 0.06);
   border-right: 3px solid var(--gold);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 11px 14px;
   margin-bottom: 16px;
-  font-size: 0.94rem;
+  font-size: 1.02rem;
   line-height: 1.48;
   text-align: right;
+}
+
+/* Tablet / narrow desktop: move creator banner to top-left below HUD so it never overlaps bottom panel */
+@media (max-width: 1160px) {
+  .creator-banner {
+    bottom: auto;
+    top: 66px;
+    left: 10px;
+  }
 }
 
 @media (max-width: 600px) {
   .hud {
     padding: 7px 8px;
-    gap: 5px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .hud-right, .hud-left {
-    gap: 4px;
+    gap: 5px;
   }
   .hud-center {
-    min-width: 82px;
+    min-width: 100px;
+    max-width: none;
+    order: 3;
+    flex-basis: 100%;
   }
   .paranoia-wrap {
-    padding: 4px 6px;
+    padding: 4px 10px;
   }
   .paranoia-header {
-    font-size: 0.64rem;
-    gap: 4px;
+    font-size: 0.82rem;
+    gap: 6px;
+    margin-bottom: 4px;
   }
   .hearts-box {
-    font-size: 0.88rem;
-    padding: 3px 6px;
+    font-size: 1.04rem;
+    padding: 4px 8px;
     gap: 2px;
   }
   .stage-pill {
-    font-size: 0.72rem;
-    padding: 4px 7px;
+    font-size: 0.88rem;
+    padding: 4px 10px;
+    max-width: 205px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .icon-btn {
-    width: 30px;
-    height: 30px;
-    font-size: 0.86rem;
+    width: 32px;
+    height: 32px;
+    font-size: 0.92rem;
   }
   .character-rig {
-    height: min(70dvh, 600px);
-    max-height: calc(100% + 150px);
-    margin-bottom: -128px;
+    height: min(64dvh, 520px);
+    margin-bottom: 16dvh;
+    margin-left: 3%;
   }
   .pov-hand-layer {
     height: min(225px, 27dvh);
@@ -717,23 +820,56 @@ html, body {
   }
   .pov-hand-layer.align-left { left: -40px; }
   .pov-hand-layer.align-right { right: -40px; }
+  .bottom-panel {
+    padding: 0 10px 10px;
+    gap: 7px;
+  }
   .dialogue-box {
-    padding: 9px 12px;
+    padding: 11px 14px;
+  }
+  .speaker-name {
+    font-size: 1.12rem;
+  }
+  .speaking-dot {
+    font-size: 0.88rem;
+  }
+  .dialogue-text {
+    font-size: 1.12rem;
+    line-height: 1.42;
   }
   .choice-btn {
-    padding: 9px 12px;
-    font-size: 0.9rem;
+    padding: 11px 13px;
+    font-size: 1.04rem;
   }
   .thought-bubble {
     right: 10px;
-    bottom: 6px;
-    font-size: 0.78rem;
-    padding: 6px 10px;
+    bottom: 8px;
+    font-size: 0.96rem;
+    padding: 7px 12px;
+  }
+  .reaction-toast {
+    font-size: 1rem;
+    padding: 6px 14px;
+  }
+  .creator-banner {
+    top: 132px;
+    left: 8px;
+    padding: 4px 9px 4px 5px;
+    gap: 6px;
+    font-size: 0.74rem;
+    opacity: 0.76;
+  }
+  .creator-avatar {
+    width: 21px;
+    height: 21px;
+  }
+  .game-root.on-start .creator-banner {
+    top: 12px;
+    left: 10px;
   }
 }
 
-
-/* START-SCREEN-ENLARGE: bigger, bolder, more readable start screen text */
+/* START-SCREEN-ENLARGE */
 #start-screen .title-card { max-width: 560px; padding: 34px 30px; }
 #start-screen .title-badge { font-size: 1.05rem; font-weight: 700; padding: 6px 18px; }
 #start-screen .game-title { font-size: clamp(2.5rem, 7vw, 3.3rem); margin-bottom: 14px; }
@@ -744,21 +880,16 @@ html, body {
 #start-screen .audio-hint { font-size: 1.02rem; margin-top: 14px; }
 #start-screen .primary-btn.loading { opacity: 0.8; cursor: progress; }
 @media (max-width: 600px) {
-  #start-screen .title-card { padding: 28px 18px; }
+  #start-screen .title-card { padding: 26px 18px; }
   #start-screen .title-badge { font-size: 0.98rem; }
-  #start-screen .game-title { font-size: 2.45rem; }
-  #start-screen .game-subtitle { font-size: 1.2rem; }
-  #start-screen .rules-pills span { font-size: 1rem; padding: 6px 12px; }
-  #start-screen .primary-btn { font-size: 1.35rem; padding: 15px 16px; }
-  #start-screen .audio-hint { font-size: 0.98rem; }
+  #start-screen .game-title { font-size: 2.35rem; }
+  #start-screen .game-subtitle { font-size: 1.15rem; }
+  #start-screen .rules-pills span { font-size: 0.98rem; padding: 6px 12px; }
+  #start-screen .primary-btn { font-size: 1.3rem; padding: 14px 16px; }
+  #start-screen .audio-hint { font-size: 0.96rem; }
 }
-
 
 /* MULTI-STAGE-AND-SHARE */
-.bg-layer {
-  transition: transform 0.65s ease, filter 0.4s ease, background-image 0.55s ease;
-}
-
 .start-footer-row {
   display: flex;
   flex-direction: column;
@@ -773,7 +904,7 @@ html, body {
 
 .secondary-share-btn {
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--gold);
   background: rgba(245, 195, 104, 0.12);
@@ -804,7 +935,7 @@ html, body {
 }
 
 .share-label {
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--gold);
   margin-bottom: 10px;
@@ -829,7 +960,7 @@ html, body {
   justify-content: center;
   gap: 6px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   font-weight: 700;
   text-decoration: none;
   border-radius: 12px;
@@ -884,24 +1015,13 @@ html, body {
   background: rgba(255, 255, 255, 0.18);
 }
 
-.stage-pill {
-  white-space: nowrap;
-}
-
 @media (max-width: 600px) {
-  .stage-pill {
-    font-size: 0.72rem;
-    padding: 3px 8px;
-    max-width: 155px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
   .share-btn-row {
     flex-direction: column;
   }
   .share-btn {
     width: 100%;
     padding: 10px 12px;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
 }

@@ -19,13 +19,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body>
   <div id="game-root" class="game-root">
-    <!-- Dynamic Stage POV Background -->
-    <div id="bg-layer" class="bg-layer"></div>
+    <!-- Dynamic Stage POV Background (behind Maya) -->
+    <div id="scene-bg-wrap" class="scene-layer-wrap scene-bg-wrap" aria-hidden="true">
+      <img id="bg-img" class="scene-img" src="assets/bg/bg_cafe.jpg?v=7" alt="" draggable="false" />
+    </div>
     <div class="bg-vignette"></div>
+
+    <!-- Character Stage (Maya seated BEHIND the foreground table, right in front of the chair) -->
+    <main id="stage" class="stage">
+      <div id="character-rig" class="character-rig idle-breathe">
+        <img id="maya-sprite" class="maya-sprite" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="מאיה" draggable="false" />
+        <img id="mouth-overlay" class="mouth-overlay" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" draggable="false" />
+      </div>
+    </main>
+
+    <!-- Foreground Table & Candle Overlay (locked pixel-for-pixel to BG, in front of Maya) -->
+    <div id="scene-fg-wrap" class="scene-layer-wrap scene-fg-wrap" aria-hidden="true">
+      <img id="fg-img" class="scene-img" src="assets/fg/fg_cafe.webp?v=7" alt="" draggable="false" />
+    </div>
 
     <!-- Red Video-Game Damage Flash Overlay -->
     <div id="damage-flash" class="damage-flash" aria-hidden="true"></div>
@@ -62,26 +77,18 @@
       </div>
     </header>
 
-    <!-- Character Stage (POV across the table) -->
-    <main id="stage" class="stage">
-      <div id="character-rig" class="character-rig idle-breathe">
-        <img id="maya-sprite" class="maya-sprite" src="assets/sprites/maya_normal_sweet.png" alt="מאיה" draggable="false" />
-        <img id="mouth-overlay" class="mouth-overlay" src="assets/mouths/mouth_v1.png" alt="" draggable="false" />
-      </div>
-
-      <!-- Floating Reaction Toast -->
+    <!-- Floating In-Game UI Overlays (above table foreground) -->
+    <div id="stage-ui-layer" class="stage-ui-layer">
       <div id="reaction-toast" class="reaction-toast hidden"></div>
-
-      <!-- POV Inner Thought Bubble -->
       <div id="thought-bubble" class="thought-bubble hidden">
         <span class="thought-icon">💭</span>
         <span id="thought-text"></span>
       </div>
-    </main>
+    </div>
 
     <!-- First-Person POV Male Foreground Hand Gesture -->
     <div id="pov-hand-layer" class="pov-hand-layer" aria-hidden="true">
-      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png" alt="" draggable="false" />
+      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png?v=7" alt="" draggable="false" />
     </div>
 
     <!-- Bottom Dialogue & Choices Panel -->
@@ -95,6 +102,12 @@
       </div>
       <div id="choices-container" class="choices-container"></div>
     </section>
+
+    <!-- Subtle Side Creator Credit Banner -->
+    <a id="creator-banner" class="creator-banner" href="https://www.instagram.com/netanel_hasson/" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="By Netanel Hasson on Instagram">
+      <img class="creator-avatar" src="assets/creator_avatar.webp?v=7" alt="Netanel Hasson" width="26" height="26" draggable="false" />
+      <span class="creator-text">By Netanel Hasson</span>
+    </a>
 
     <!-- Start Title Overlay -->
     <div id="start-screen" class="overlay-screen">
@@ -167,6 +180,6 @@
     </div>
   </div>
 
-  <script src="js/game.js?v=6"></script>
+  <script src="js/game.js?v=7"></script>
 </body>
 </html>

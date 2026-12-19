@@ -5,8 +5,28 @@
     "normal_sweet", "normal_talk", "suspicious", "jealous", "crazy", "offended", "slap",
     "nervous_laugh", "flirty_smug", "leaning_close", "eye_roll"
   ];
-  const MOUTHS = ["v1", "v2", "v3", "v4"];
+  const PRIORITY_POSES = ["normal_sweet", "normal_talk", "suspicious", "flirty_smug", "nervous_laugh"];
+  const MOUTHS = ["v1", "v2", "v3", "v4", "v5"];
   const HANDS = ["hand_calm", "hand_explain", "hand_shrug"];
+  const STAGE_FG_MAP = {
+    1: "assets/fg/fg_cafe.webp",
+    2: "assets/fg/fg_bar.webp",
+    3: "assets/fg/fg_outdoor_restaurant.webp"
+  };
+
+  const ASSET_V = "?v=7";
+  const mobileMq = window.matchMedia("(max-width: 768px)");
+
+  function isMobileViewport() {
+    return mobileMq.matches || window.innerWidth <= 768;
+  }
+
+  function getSpriteUrl(poseName) {
+    if (isMobileViewport()) {
+      return "assets/maya_mobile/maya_" + poseName + ".webp" + ASSET_V;
+    }
+    return "assets/sprites/maya_" + poseName + ".png" + ASSET_V;
+  }
 
   const state = {
     story: null,
@@ -26,6 +46,7 @@
     goodChoices: 0,
     voiceAudio: new Audio(),
     sfxCache: {},
+    preloadedImages: [],
     lipsyncRaf: null,
     activeClipId: null,
     idleTimer: null,
@@ -39,7 +60,9 @@
   // DOM Elements
   const el = {
     root: document.getElementById("game-root"),
-    bgLayer: document.getElementById("bg-layer"),
+    bgImg: document.getElementById("bg-img"),
+    fgImg: document.getElementById("fg-img"),
+    stage: document.getElementById("stage"),
     hud: document.getElementById("hud"),
     hearts: Array.from(document.querySelectorAll(".heart")),
     stagePill: document.getElementById("stage-pill"),
@@ -93,9 +116,38 @@
     btnModalCopy: document.getElementById("btn-modal-copy")
   };
 
-  const ASSET_V = "?v=6";
   let dataReady = null;
   let pendingStart = false;
+
+  function preloadImageUrl(url) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    state.preloadedImages.push(img);
+    return img;
+  }
+
+  // Immediately preload Maya sprites + Stage 1 assets on Home screen BEFORE Start is clicked
+  function startEarlyPreload() {
+    if (el.sprite) {
+      el.sprite.src = getSpriteUrl("normal_sweet");
+    }
+    // Priority 1: opening poses, Stage 1 BG/FG, and speaking mouths
+    PRIORITY_POSES.forEach(p => preloadImageUrl(getSpriteUrl(p)));
+    preloadImageUrl("assets/bg/bg_cafe.jpg" + ASSET_V);
+    preloadImageUrl("assets/fg/fg_cafe.webp" + ASSET_V);
+    MOUTHS.forEach(m => preloadImageUrl("assets/mouths/mouth_" + m + ".png" + ASSET_V));
+
+    // Priority 2: remaining poses, Stage 2/3 BG+FG, and POV hands (slightly deferred so Priority 1 wins bandwidth)
+    setTimeout(() => {
+      POSES.filter(p => !PRIORITY_POSES.includes(p)).forEach(p => preloadImageUrl(getSpriteUrl(p)));
+      preloadImageUrl("assets/bg/bg_bar.jpg" + ASSET_V);
+      preloadImageUrl("assets/fg/fg_bar.webp" + ASSET_V);
+      preloadImageUrl("assets/bg/bg_outdoor_restaurant.jpg" + ASSET_V);
+      preloadImageUrl("assets/fg/fg_outdoor_restaurant.webp" + ASSET_V);
+      HANDS.forEach(hh => preloadImageUrl("assets/hands/" + hh + ".png" + ASSET_V));
+    }, 150);
+  }
 
   async function fetchJson(url, tries = 3) {
     let lastErr = null;
@@ -135,10 +187,6 @@
     state.lipsync = lip;
 
     try {
-      (story.stages || []).forEach(st => { const i = new Image(); i.src = st.bg; });
-      POSES.forEach(p => { const i = new Image(); i.src = "assets/sprites/maya_" + p + ".png"; });
-      MOUTHS.forEach(m => { const i = new Image(); i.src = "assets/mouths/mouth_" + m + ".png"; });
-      HANDS.forEach(hh => { const i = new Image(); i.src = "assets/hands/" + hh + ".png"; });
       ["slap", "hit", "click", "good", "gameover", "win"].forEach(name => {
         const a = new Audio("assets/sfx/" + name + ".mp3");
         a.preload = "auto";
@@ -149,6 +197,18 @@
   }
 
   function init() {
+    if (el.root) el.root.classList.add("on-start");
+    // Preload lightweight sprites & Stage 1 assets IMMEDIATELY on Home screen
+    startEarlyPreload();
+
+    // Update sprite resolution if viewport crosses 768px breakpoint
+    const onMqChange = () => {
+      if (state.currentPose && el.sprite) {
+        el.sprite.src = getSpriteUrl(state.currentPose);
+      }
+    };
+    if (mobileMq.addEventListener) mobileMq.addEventListener("change", onMqChange);
+
     // Bind buttons IMMEDIATELY so Start always responds, even while data loads
     bindUI();
     dataReady = loadData().then(() => {
@@ -225,7 +285,13 @@
   function setStageBg(stageId) {
     const st = getStageObj(stageId);
     state.currentStage = st.id;
-    if (el.bgLayer && st.bg) el.bgLayer.style.backgroundImage = "url(\"" + st.bg + "\")";
+    if (el.bgImg && st.bg) {
+      el.bgImg.src = st.bg + ASSET_V;
+    }
+    const fgUrl = STAGE_FG_MAP[st.id] || STAGE_FG_MAP[1];
+    if (el.fgImg && fgUrl) {
+      el.fgImg.src = fgUrl + ASSET_V;
+    }
   }
 
   function getShareUrl() {
@@ -282,14 +348,13 @@
     el.speakingDot.textContent = isPlayer ? "● מדבר..." : "● מדברת...";
   }
 
-  // POV hand: brief conversational beat (~1.35s on screen incl. slide in/out), never while choices are visible
   let handTimers = [];
   function clearHandTimers() { handTimers.forEach(clearTimeout); handTimers = []; }
 
   function showPovHand(handName) {
     el.handLayer.classList.remove("active", "align-left", "align-right");
     if (!handName || !HANDS.includes(handName)) return;
-    el.handImg.src = "assets/hands/" + handName + ".png";
+    el.handImg.src = "assets/hands/" + handName + ".png" + ASSET_V;
     if (handName === "hand_explain") el.handLayer.classList.add("align-right");
     else el.handLayer.classList.add("align-left");
     void el.handLayer.offsetWidth;
@@ -301,7 +366,6 @@
     hidePovHand();
     if (!handName || !HANDS.includes(handName)) return;
     handTimers.push(setTimeout(() => {
-      // never show while choice buttons are on screen
       if (el.choices.querySelector("button")) return;
       showPovHand(handName);
     }, delayMs));
@@ -316,8 +380,13 @@
   function setPose(poseName, motionClass = null) {
     if (!POSES.includes(poseName)) poseName = "normal_sweet";
     state.currentPose = poseName;
-    el.sprite.src = `assets/sprites/maya_${poseName}.png`;
+    el.sprite.src = getSpriteUrl(poseName);
     positionMouthForPose(poseName);
+
+    // Raise Maya above the foreground table ONLY during slap lunge
+    if (el.stage) {
+      el.stage.classList.toggle("slap-above-table", poseName === "slap");
+    }
 
     const intense = poseName === "crazy" || poseName === "suspicious" || poseName === "jealous" || poseName === "leaning_close";
     el.root.classList.toggle("zoom-tense", intense);
@@ -334,11 +403,12 @@
   function positionMouthForPose(poseName) {
     const cfg = state.mouthConfig && state.mouthConfig[poseName];
     if (!cfg) return;
-    el.mouth.style.left = `${cfg.leftPct}%`;
-    el.mouth.style.top = `${cfg.topPct}%`;
-    el.mouth.style.width = `${cfg.widthPct}%`;
-    el.mouth.style.height = `${cfg.heightPct}%`;
-    el.mouth.style.transform = `translate(-50%, -50%) rotate(${cfg.angle}deg)`;
+    const rot = typeof cfg.rot === "number" ? cfg.rot : (cfg.angle || 0);
+    el.mouth.style.left = cfg.leftPct + "%";
+    el.mouth.style.top = cfg.topPct + "%";
+    el.mouth.style.width = cfg.widthPct + "%";
+    el.mouth.style.height = cfg.heightPct + "%";
+    el.mouth.style.transform = "translate(-50%, -50%) rotate(" + rot + "deg)";
   }
 
   function setMouthViseme(level) {
@@ -349,13 +419,13 @@
     const cfg = state.mouthConfig && state.mouthConfig[state.currentPose];
     const isTense = cfg && cfg.mood === "tense";
     let key = "v1";
-    if (level === 1) key = "v1";
+    if (level === 1) key = isTense ? "v5" : "v1";
     else if (level === 2) key = isTense ? "v4" : "v2";
     else key = isTense ? "v4" : "v3";
 
-    const targetSrc = `assets/mouths/mouth_${key}.png`;
-    if (!el.mouth.src.endsWith(targetSrc)) {
-      el.mouth.src = targetSrc;
+    const targetSrc = "assets/mouths/mouth_" + key + ".png" + ASSET_V;
+    if (!el.mouth.getAttribute("src") || el.mouth.getAttribute("src") !== targetSrc) {
+      el.mouth.setAttribute("src", targetSrc);
     }
     el.mouth.classList.add("visible");
   }
@@ -379,7 +449,7 @@
       state.activeClipId = clipId;
       state.walkbackTriggered = false;
       const audio = state.voiceAudio;
-      audio.src = `assets/audio/${clipId}.mp3`;
+      audio.src = "assets/audio/" + clipId + ".mp3";
       audio.muted = state.muted;
       el.speakingDot.classList.remove("hidden");
 
@@ -451,7 +521,7 @@
 
   function updateParanoia(delta) {
     state.paranoia = Math.max(10, Math.min(100, state.paranoia + delta));
-    el.paranoiaFill.style.width = `${state.paranoia}%`;
+    el.paranoiaFill.style.width = state.paranoia + "%";
     let status = "רגועה יחסית";
     if (state.paranoia >= 80) status = "על סף פיצוץ!";
     else if (state.paranoia >= 60) status = "מצב פרנויה!";
@@ -530,6 +600,7 @@
     clearDynamicTimers();
     stopVoice();
     hidePovHand();
+    if (el.root) el.root.classList.remove("on-start");
     state.lives = state.story.maxLives;
     state.paranoia = 25;
     state.slapsTaken = 0;
@@ -627,10 +698,8 @@
     playSfx("click");
     showThought("");
 
-    // Immediately clear the choice buttons so they are gone while the man speaks
     el.choices.innerHTML = "";
 
-    // STEP 1: Man (POV player) speaks his chosen reply while Maya listens (mouth CLOSED!)
     setSpeaker("player");
     el.dialogueText.textContent = choice.label;
     setPose(node.listenPose || "suspicious", "shift-left");
@@ -645,10 +714,8 @@
     }
     hidePovHand();
 
-    // Brief natural conversational beat before Maya responds
     await new Promise(r => setTimeout(r, 200));
 
-    // STEP 2: Maya reacts with lipsync
     setSpeaker("maya");
     el.dialogueText.textContent = choice.reactText;
     setPose(choice.reactPose, choice.isTrap ? "lean-in" : "shift-right");
