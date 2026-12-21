@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>הדייט עם מאיה — סימולציית דייט קומית</title>
-  <meta name="description" content="היא נראית חמודה ונורמלית לגמרי... רוב הזמן. תצליחו לשרוד 3 שלבים (מסעדה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות?" />
+  <title>הדייט — סימולציית דייט POV קומית</title>
+  <meta name="description" content="בחר עם מי לצאת לדייט — מאיה, רוני או שירה — ונסה לשרוד 3 שלבים (מסעדה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות!" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="הדייט עם מאיה — סימולציית דייט POV" />
-  <meta property="og:description" content="3 שלבים, 3 חיים ומאיה אחת קצת יותר מדי אינטנסיבית. תצליחו לשרוד את הדייט בלי לחטוף 3 סטירות?" />
+  <meta property="og:title" content="הדייט עם מאיה, רוני או שירה — סימולציית דייט POV" />
+  <meta property="og:description" content="3 בחורות, 3 שלבים ו־3 חיים. תצליחו לשרוד את הדייט בלי לחטוף 3 סטירות?" />
   <meta property="og:url" content="https://maya-date-e26i.onrender.com/" />
   <meta property="og:image" content="https://maya-date-e26i.onrender.com/assets/bg/og_preview.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -19,26 +19,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10" />
-
-  <style>
-    .maya-home-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;margin-bottom:9px}
-    .maya-home-top .title-badge{justify-self:center;margin:0}
-    .maya-portal-return{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;touch-action:manipulation;justify-self:start}
-    .maya-portal-return:focus-visible{outline:2px solid #fff;outline-offset:2px}
-    .maya-portal-return:hover svg{filter:brightness(1.08)}
-    @media(max-width:360px){#start-screen .maya-home-top .title-badge{padding-inline:7px;font-size:.87rem}}
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=11" />
 </head>
 <body>
   <div id="game-root" class="game-root">
-    <!-- Dynamic Stage POV Background (behind Maya) -->
+    <!-- Dynamic Stage POV Background (behind character) -->
     <div id="scene-bg-wrap" class="scene-layer-wrap scene-bg-wrap" aria-hidden="true">
-      <img id="bg-img" class="scene-img" src="assets/bg/bg_cafe.jpg?v=10" alt="" draggable="false" />
+      <img id="bg-img" class="scene-img" src="assets/bg/bg_cafe.jpg?v=11" alt="" draggable="false" />
     </div>
     <div class="bg-vignette"></div>
 
-    <!-- Character Stage (Maya seated BEHIND the foreground table, right in front of the chair) -->
+    <!-- Character Stage (seated BEHIND the foreground table, right in front of the chair) -->
     <main id="stage" class="stage">
       <div id="character-rig" class="character-rig idle-breathe">
         <img id="maya-sprite" class="maya-sprite" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="מאיה" draggable="false" />
@@ -46,9 +37,9 @@
       </div>
     </main>
 
-    <!-- Foreground Table & Candle Overlay (locked pixel-for-pixel to BG, in front of Maya) -->
+    <!-- Foreground Table & Candle Overlay (locked pixel-for-pixel to BG, in front of character) -->
     <div id="scene-fg-wrap" class="scene-layer-wrap scene-fg-wrap" aria-hidden="true">
-      <img id="fg-img" class="scene-img" src="assets/fg/fg_cafe.webp?v=10" alt="" draggable="false" />
+      <img id="fg-img" class="scene-img" src="assets/fg/fg_cafe.webp?v=11" alt="" draggable="false" />
     </div>
 
     <!-- Red Video-Game Damage Flash Overlay -->
@@ -82,7 +73,7 @@
         <button id="btn-share" class="icon-btn share-hud-btn" title="שתף את המשחק" aria-label="שתף">🔗</button>
         <button id="btn-mute" class="icon-btn" title="השתק / הפעל קול" aria-label="קול">🔊</button>
         <button id="btn-subs" class="icon-btn active" title="כתוביות" aria-label="כתוביות">💬</button>
-        <button id="btn-restart" class="icon-btn" title="התחל מחדש" aria-label="התחל מחדש">↺</button>
+        <button id="btn-restart" class="icon-btn" title="חזרה לבחירת דייט" aria-label="חזרה לבחירת דייט">↺</button>
       </div>
     </header>
 
@@ -97,7 +88,7 @@
 
     <!-- First-Person POV Male Foreground Hand Gesture -->
     <div id="pov-hand-layer" class="pov-hand-layer" aria-hidden="true">
-      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png?v=10" alt="" draggable="false" />
+      <img id="pov-hand-img" class="pov-hand-img" src="assets/hands/hand_calm.png?v=11" alt="" draggable="false" />
     </div>
 
     <!-- Bottom Dialogue & Choices Panel -->
@@ -114,29 +105,59 @@
 
     <!-- Subtle Side Creator Credit Banner -->
     <a id="creator-banner" class="creator-banner" href="https://www.instagram.com/netanel_hasson/" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="By Netanel Hasson on Instagram">
-      <img class="creator-avatar" src="assets/creator_avatar.webp?v=10" alt="Netanel Hasson" width="26" height="26" draggable="false" />
+      <img class="creator-avatar" src="assets/creator_avatar.webp?v=11" alt="Netanel Hasson" width="26" height="26" draggable="false" />
       <span class="creator-text">By Netanel Hasson</span>
     </a>
 
-    <!-- Start Title Overlay -->
+    <!-- Start Title Overlay with 3-Character Selector -->
     <div id="start-screen" class="overlay-screen">
-      <div class="title-card">
-        <div class="maya-home-top">
-          <a id="maya-portal-return" class="maya-portal-return" href="https://od-sivuv-arcade.pristinechar32.chatgpt.site/" aria-label="חזרה לפורטל המשחקים עוד סיבוב" title="חזרה לעוד סיבוב"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="12" fill="#d7fb69"/><path fill="#161524" d="M18 9h4v3h4v3h4v3h3v4h-4v10h-7v-8h-4v8h-7V22H7v-4h3v-3h4v-3h4z"/></svg></a>
-          <div class="title-badge">סימולציית דייט POV</div>
-        </div>
-        <h1 class="game-title">הדייט עם מאיה</h1>
+      <div class="title-card start-selector-card">
+        <div class="title-badge">סימולציית דייט POV</div>
+        <h1 id="start-title" class="game-title">בחר עם מי לצאת לדייט</h1>
         <p class="game-subtitle">
-          היא נראית חמודה ונורמלית לגמרי... רוב הזמן.<br />
+          כל אחת נראית חמודה ונורמלית לגמרי... רוב הזמן.<br />
           תצליח לשרוד 3 שלבים בלי לחטוף 3 סטירות?
         </p>
+
+        <div id="char-selector-grid" class="char-selector-grid" role="radiogroup" aria-label="בחירת בת זוג לדייט">
+          <button type="button" class="char-card selected" data-char="maya" role="radio" aria-checked="true">
+            <div class="char-avatar-wrap">
+              <img class="char-avatar-img" src="assets/maya_mobile/maya_normal_sweet.webp?v=11" alt="מאיה" draggable="false" />
+            </div>
+            <div class="char-meta">
+              <div class="char-name">מאיה <span class="char-age">27</span></div>
+              <div class="char-tagline">מתוקה וקנאית, אובססיבית לכל מבט</div>
+            </div>
+          </button>
+
+          <button type="button" class="char-card" data-char="roni" role="radio" aria-checked="false">
+            <div class="char-avatar-wrap">
+              <img class="char-avatar-img" src="assets/roni_mobile/roni_normal_sweet.webp?v=11" alt="רוני" draggable="false" />
+            </div>
+            <div class="char-meta">
+              <div class="char-name">רוני <span class="char-age">29</span></div>
+              <div class="char-tagline">חוקרת שב״כ של אינסטגרם ולינקדאין</div>
+            </div>
+          </button>
+
+          <button type="button" class="char-card" data-char="shira" role="radio" aria-checked="false">
+            <div class="char-avatar-wrap">
+              <img class="char-avatar-img" src="assets/shira_mobile/shira_normal_sweet.webp?v=11" alt="שירה" draggable="false" />
+            </div>
+            <div class="char-meta">
+              <div class="char-name">שירה <span class="char-age">31</span></div>
+              <div class="char-tagline">רוחנית־דרמטית, קוראת את ההילה שלך</div>
+            </div>
+          </button>
+        </div>
+
         <div class="rules-pills">
           <span>❤️ 3 חיים</span>
           <span>🎭 3 שלבים</span>
-          <span>🎙️ דיבוב דו-כיווני</span>
+          <span>🎙️ דיבוב מלא</span>
           <span>⚠️ היזהר ממלכודות</span>
         </div>
-        <button id="btn-start" class="primary-btn">בוא נתחיל את הדייט 🍷</button>
+        <button id="btn-start" class="primary-btn">בוא נתחיל את הדייט עם מאיה 🍷</button>
         <div class="start-footer-row">
           <p class="audio-hint">🔊 מומלץ לשחק עם קול פתוח</p>
           <button id="btn-start-share" class="secondary-share-btn" type="button">🔗 שתף את המשחק</button>
@@ -173,6 +194,7 @@
           </div>
         </div>
         <button id="btn-play-again" class="primary-btn">צא איתה שוב (אם יש לך אומץ) ↺</button>
+        <button id="btn-switch-char" class="secondary-share-btn switch-char-btn" type="button">💃 בחר בחורה אחרת</button>
       </div>
     </div>
 
@@ -182,7 +204,7 @@
         <button id="btn-close-share" class="modal-close-btn" type="button" aria-label="סגור">✕</button>
         <div class="title-badge">שיתוף משחק</div>
         <h2 id="share-modal-title" class="game-title">אתגר את החברים! 😂</h2>
-        <p class="game-subtitle">שלחו להם קישור ונראה אם הם שורדים 3 שלבים עם מאיה בלי לחטוף 3 סטירות.</p>
+        <p id="share-modal-desc" class="game-subtitle">שלחו להם קישור ונראה אם הם שורדים 3 שלבים עם מאיה, רוני או שירה בלי לחטוף 3 סטירות.</p>
         <div class="share-btn-stack">
           <a id="btn-modal-wa" class="share-btn share-wa" href="#" target="_blank" rel="noopener noreferrer">💬 שיתוף ב־WhatsApp</a>
           <a id="btn-modal-fb" class="share-btn share-fb" href="#" target="_blank" rel="noopener noreferrer">📘 שיתוף בפייסבוק</a>
@@ -190,13 +212,14 @@
         </div>
       </div>
     </div>
+
     <!-- Blocked-Audio Permission Prompt Modal -->
     <div id="audio-unlock-modal" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="audio-unlock-title">
       <div class="title-card audio-unlock-card">
         <div class="audio-unlock-icon" aria-hidden="true">🔇</div>
         <div class="title-badge">אישור שמע בדפדפן</div>
         <h2 id="audio-unlock-title" class="game-title audio-unlock-title">הדפדפן חסם את השמע</h2>
-        <p class="game-subtitle audio-unlock-desc">כדי לשמוע את הקול של מאיה ואת התגובות שלה בזמן הדייט, צריך ללחוץ כאן כדי לאשר לדפדפן להפעיל שמע.</p>
+        <p id="audio-unlock-desc" class="game-subtitle audio-unlock-desc">כדי לשמוע את הקול של מאיה ואת התגובות שלה בזמן הדייט, צריך ללחוץ כאן כדי לאשר לדפדפן להפעיל שמע.</p>
         <button id="btn-unlock-audio" class="primary-btn" type="button">🔊 אפשר שמע והמשך</button>
         <p class="audio-unlock-note">📱 משתמשי אייפון: ודאו שכפתור השקט בצד המכשיר אינו מופעל.</p>
         <button id="btn-continue-muted" class="audio-continue-muted-btn" type="button">המשך בלי שמע (עם כתוביות)</button>
@@ -204,6 +227,6 @@
     </div>
   </div>
 
-  <script src="js/game.js?v=10"></script>
+  <script src="js/game.js?v=11"></script>
 </body>
 </html>

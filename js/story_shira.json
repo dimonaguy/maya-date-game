@@ -1,0 +1,1277 @@
+{
+  "title": "הדייט עם שירה",
+  "characterName": "שירה",
+  "maxLives": 3,
+  "startNode": "L1_START",
+  "stages": [
+    {
+      "id": 1,
+      "name": "מסעדה",
+      "startNode": "L1_START",
+      "clearAudioId": "t_s1_clear",
+      "clearPose": "flirty_smug",
+      "clearText": "וואו, ההילה שלך עדיין זוהרת! בוא לבר, היקום מושך אותנו לשם.",
+      "clearTts": "וואו, הַהִילָּה שֶׁלְּךָ עדיין זוהרת! בוא לבר, היקום מושך אותנו לשם.",
+      "bg": "assets/bg/bg_cafe.jpg",
+      "clearTitle": "עברת את שלב 1! 🍷",
+      "clearSubtitle": "שרדת את המסעדה — עכשיו ממשיכים לבר בתל אביב!",
+      "clearBtn": "ממשיכים לשלב 2 — הבר 🍸"
+    },
+    {
+      "id": 2,
+      "name": "בר",
+      "startNode": "S2_L1_BARTENDER",
+      "clearAudioId": "t_s2_clear",
+      "clearPose": "crazy",
+      "clearText": "אנחנו ממש בתדר אחד! בוא נשב בחוץ מתחת לשמיים, השלב האחרון לגורל שלנו.",
+      "clearTts": "אנחנו ממש בתדר אחד! בוא נשב בחוץ מתחת לשמיים, השלב האחרון לגורל שלנו.",
+      "bg": "assets/bg/bg_bar.jpg",
+      "clearTitle": "עברת את שלב 2! 🍸",
+      "clearSubtitle": "שרדת את הבר — שלב אחרון: מסעדה בישיבה בחוץ!",
+      "clearBtn": "ממשיכים לשלב 3 — המסעדה בחוץ 🌿"
+    },
+    {
+      "id": 3,
+      "name": "מסעדה בחוץ",
+      "startNode": "S3_L1_JOGGER",
+      "bg": "assets/bg/bg_outdoor_restaurant.jpg"
+    }
+  ],
+  "nodes": {
+    "L1_START": {
+      "stage": 1,
+      "layer": 1,
+      "pose": "normal_sweet",
+      "moodShiftPose": "suspicious",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "leaning_close",
+      "audioId": "n_l1_start",
+      "text": "היי! יואו, אני מרגישה שנפגשנו בגלגול קודם. רק רגע... למה נאנחת? ההילה שלך חסומה?",
+      "tts": "היי! יואו, אני מרגישה שנפגשנו בגלגול קודם. רק רגע... למה נֶאֱנַחְתָּ? הַהִילָּה שֶׁלְּךָ חסומה?",
+      "thought": "רק התיישבתי ונשמתי! כבר יש לי חסימה בהילה?!",
+      "choices": [
+        {
+          "id": "c_l1_a",
+          "label": "נאנחתי מהתרגשות, האנרגיה שלך מטורפת.",
+          "playerTts": "נאנחתי מהתרגשות, האנרגיה שֶׁלָּךְ מטורפת.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_l1_a",
+          "reactText": "ידעתי! אנחנו פשוט נשמות תאומות!",
+          "reactTts": "ידעתי! אנחנו פשוט נשמות תאומות!",
+          "next": "L2_WAITRESS",
+          "playerAudioId": "p_l1_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l1_b",
+          "label": "בואי נרגע עם ההילות, פשוט התיישבתי.",
+          "playerTts": "בואי נֵרָגַע עם הַהִילוֹת, פשוט התיישבתי.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_l1_b",
+          "reactText": "לזלזל ברוחניות שלי בדקה הראשונה?! נורא!",
+          "reactTts": "לזלזל ברוחניות שלי בדקה הראשונה?! נורא!",
+          "next": "L2_PHONE",
+          "playerAudioId": "p_l1_b",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_l1_c",
+          "label": "אולי זו אנחת רווחה שמצאתי אותך.",
+          "playerTts": "אולי זו אנחת רווחה שמצאתי אוֹתָךְ.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_l1_c",
+          "reactText": "אוי לבי! היקום ממש סידר לנו את הערב הזה!",
+          "reactTts": "אוי לִבִּי! היקום ממש סידר לנו את הערב הזה!",
+          "next": "L2_PHONE",
+          "playerAudioId": "p_l1_c"
+        }
+      ]
+    },
+    "L2_PHONE": {
+      "stage": 1,
+      "layer": 2,
+      "pose": "leaning_close",
+      "moodShiftPose": "suspicious",
+      "listenPose": "suspicious",
+      "audioId": "n_l2_phone",
+      "text": "עצרת להסתכל על המזלג לשנייה. קלף הטארוט הזהיר אותי מגבר שמחזיק מזלג ככה!",
+      "tts": "עָצַרְתָּ להסתכל על המזלג לשנייה. קלף הַטָּארוֹט הזהיר אותי מגבר שמחזיק מזלג ככה!",
+      "thought": "קלף טארוט הזהיר אותה מאיך שאני מחזיק מזלג?!",
+      "choices": [
+        {
+          "id": "c_l2p_a",
+          "label": "בשבילך אני אוכל רק עם כפית, הכול למען הקארמה.",
+          "playerTts": "בִּשְׁבִילֵךְ אני אוכל רק עם כפית, הכול למען הַקַּארְמָה.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_l2p_a",
+          "reactText": "איזה ממי! הקארמה שלנו כבר מתנקה.",
+          "reactTts": "איזה מָאמִי! הַקַּארְמָה שלנו כבר מתנקה.",
+          "next": "L3_INSTAGRAM",
+          "playerAudioId": "p_l2p_a",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_l2p_b",
+          "label": "נו באמת, זה סתם מזלג, אל תמציאי.",
+          "playerTts": "נו באמת, זה סתם מזלג, אל תַּמְצִיאִי.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_l2p_b",
+          "reactText": "ממציאה?! אתה מכחיש את הסימנים של היקום!",
+          "reactTts": "ממציאה?! אַתָּה מכחיש את הסימנים של היקום!",
+          "next": "L3_EX",
+          "playerAudioId": "p_l2p_b"
+        },
+        {
+          "id": "c_l2p_c",
+          "label": "טארוט זה סתם משחק, לא מאמין בזה.",
+          "playerTts": "טָארוֹט זה סתם משחק, לא מאמין בזה.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_l2p_c",
+          "reactText": "חסום רגשית! האנרגיה שלך צועקת סודות!",
+          "reactTts": "חסום רגשית! האנרגיה שֶׁלְּךָ צועקת סודות!",
+          "next": "L3_INSTAGRAM",
+          "playerAudioId": "p_l2p_c",
+          "handGesture": "hand_calm"
+        }
+      ]
+    },
+    "L2_WAITRESS": {
+      "stage": 1,
+      "layer": 2,
+      "pose": "jealous",
+      "moodShiftPose": "eye_roll",
+      "listenPose": "eye_roll",
+      "audioId": "n_l2_waitress",
+      "text": "המלצרית הזאת שלחה לך מבט עם אנרגיה שחורה. יש ביניכם קשר קארמתי?!",
+      "tts": "המלצרית הזאת שלחה לְךָ מבט עם אנרגיה שחורה. יש ביניכם קשר קַארְמָתִי?!",
+      "thought": "היא רק שאלה אם נרצה מים עם לימון!",
+      "choices": [
+        {
+          "id": "c_l2w_a",
+          "label": "היא סתם חייכה בנימוס, תפסיקי לדמיין.",
+          "playerTts": "היא סתם חייכה בנימוס, תַּפְסִיקִי לדמיין.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_l2w_a",
+          "reactText": "מדמיינת?! אתה מגן על עין הרע שלה!",
+          "reactTts": "מדמיינת?! אַתָּה מֵגֵן על עין הרע שלה!",
+          "next": "L3_EX",
+          "playerAudioId": "p_l2w_a",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_l2w_b",
+          "label": "התדר שלי מכוון רק אלייך, לא ראיתי אותה.",
+          "playerTts": "התדר שלי מכוון רק אֵלַיִךְ, לא ראיתי אותה.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_l2w_b",
+          "reactText": "אוי, איזה טוהר. נרגעתי לגמרי.",
+          "reactTts": "אוי, איזה טוהר. נרגעתי לגמרי.",
+          "next": "L3_INSTAGRAM",
+          "playerAudioId": "p_l2w_b"
+        },
+        {
+          "id": "c_l2w_c",
+          "label": "אל תדאגי, ההילה שלך מנצחת פה את כולם.",
+          "playerTts": "אל תִּדְאֲגִי, הַהִילָּה שֶׁלָּךְ מנצחת פה את כולם.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_l2w_c",
+          "reactText": "נכון?! כולם אומרים שאני קורנת.",
+          "reactTts": "נכון?! כולם אומרים שאני קורנת.",
+          "next": "L3_EX",
+          "playerAudioId": "p_l2w_c"
+        }
+      ]
+    },
+    "L3_EX": {
+      "stage": 1,
+      "layer": 3,
+      "pose": "leaning_close",
+      "moodShiftPose": "eye_roll",
+      "listenPose": "leaning_close",
+      "audioId": "n_l3_ex",
+      "text": "תגיד את האמת: איזה מזל האקסית שלך? אני מרגישה שעדיין יש ממנה אנרגיה עליך!",
+      "tts": "תגיד את האמת: איזה מזל הָאֵקְסִית שֶׁלְּךָ? אני מרגישה שעדיין יש ממנה אנרגיה עָלֶיךָ!",
+      "thought": "רק שלא תגיד לי שהיא עקרב ותשרוף עליי מרווה.",
+      "choices": [
+        {
+          "id": "c_l3e_a",
+          "label": "עקרב, אבל נשארנו ביחסים טובים.",
+          "playerTts": "עקרב, אבל נשארנו ביחסים טובים.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l3e_a",
+          "reactText": "עקרב ובקשר?! זו קללה על הדייט שלנו!",
+          "reactTts": "עקרב ובקשר?! זו קללה על הַדֵּייט שלנו!",
+          "next": "L4_MENU",
+          "playerAudioId": "p_l3e_a",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_l3e_b",
+          "label": "כבר ניקיתי את כל האנרגיה שלה, הדף חלק לגמרי.",
+          "playerTts": "כבר ניקיתי את כל האנרגיה שלה, הדף חלק לגמרי.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_l3e_b",
+          "reactText": "וואו! בוא נדליק מרווה בסוף הערב לחגוג!",
+          "reactTts": "וואו! בוא נדליק מרווה בסוף הערב לחגוג!",
+          "next": "L4_FUTURE",
+          "playerAudioId": "p_l3e_b"
+        },
+        {
+          "id": "c_l3e_c",
+          "label": "אין לי מושג מה המזל שלה, לא מאמין באסטרולוגיה.",
+          "playerTts": "אין לי מושג מה המזל שלה, לא מאמין באסטרולוגיה.",
+          "isTrap": true,
+          "reactPose": "eye_roll",
+          "reactAudioId": "r_l3e_c",
+          "reactText": "לא מאמין בכוכבים?! איך נבנה עתיד ככה?!",
+          "reactTts": "לא מאמין בכוכבים?! איך נבנה עתיד ככה?!",
+          "next": "L4_MENU",
+          "playerAudioId": "p_l3e_c"
+        }
+      ]
+    },
+    "L3_INSTAGRAM": {
+      "stage": 1,
+      "layer": 3,
+      "pose": "crazy",
+      "moodShiftPose": "suspicious",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "suspicious",
+      "audioId": "n_l3_instagram",
+      "text": "תקשיב, מרקורי בנסיגה היום. אם אתה מסתיר ממני משפחה סודית — תגיד עכשיו! חחח סליחה.",
+      "tts": "תקשיב, מֶרְקוּרִי בנסיגה היום. אם אַתָּה מַסְתִּיר ממני משפחה סודית — תגיד עכשיו! [chuckles] סליחה.",
+      "thought": "איך הגענו ממרקורי בנסיגה למשפחה סודית?!",
+      "choices": [
+        {
+          "id": "c_l3i_a",
+          "label": "אין שום משפחה סודית, רק אני ואת והיקום.",
+          "playerTts": "אין שום משפחה סודית, רק אני וְאַתְּ והיקום.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_l3i_a",
+          "reactText": "אוי, הלב שלי מתפוצץ! אתה כזה גלוי!",
+          "reactTts": "אוי, הלב שלי מתפוצץ! אַתָּה כזה גלוי!",
+          "next": "L4_FUTURE",
+          "playerAudioId": "p_l3i_a"
+        },
+        {
+          "id": "c_l3i_b",
+          "label": "משפחה סודית? את קצת מגזימה, לא?",
+          "playerTts": "משפחה סודית? אַתְּ קצת מגזימה, לא?",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l3i_b",
+          "reactText": "קורא לי מגזימה?! האינטואיציה שלי אף פעם לא טועה!",
+          "reactTts": "קורא לי מגזימה?! האינטואיציה שלי אף פעם לא טועה!",
+          "next": "L4_MENU",
+          "playerAudioId": "p_l3i_b",
+          "handGesture": "hand_shrug"
+        }
+      ]
+    },
+    "L4_MENU": {
+      "stage": 1,
+      "layer": 4,
+      "pose": "flirty_smug",
+      "moodShiftPose": "eye_roll",
+      "listenPose": "leaning_close",
+      "audioId": "n_l4_menu",
+      "text": "הזמנת סטייק? אוכל כבד סוגר את הצ׳אקרה של הלב! אתה לא רוצה להיפתח אליי?",
+      "tts": "הִזְמַנְתָּ סְטֵייק? אוכל כבד סוגר את הַצַּ'אקְרָה של הלב! אַתָּה לא רוצה להיפתח אֵלַי?",
+      "thought": "בסך הכול הייתי רעב, לא ניסיתי לסגור צ׳אקרה!",
+      "choices": [
+        {
+          "id": "c_l4m_a",
+          "label": "בא לי סטייק, מה קשור צ׳אקרה לאוכל?",
+          "playerTts": "בא לי סְטֵייק, מה קשור צַ'אקְרָה לאוכל?",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l4m_a",
+          "reactText": "ככה אטום?! הצ׳אקרה שלך באמת נעולה!",
+          "reactTts": "ככה אטום?! הַצַּ'אקְרָה שֶׁלְּךָ באמת נעולה!",
+          "next": "L5_BILL",
+          "playerAudioId": "p_l4m_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l4m_b",
+          "label": "מחליף לסלט קליל, רק שהלב שלי יישאר פתוח אלייך.",
+          "playerTts": "מחליף לסלט קליל, רק שהלב שלי יישאר פתוח אֵלַיִךְ.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_l4m_b",
+          "reactText": "איזה מואר אתה! אני פשוט נמסה.",
+          "reactTts": "איזה מואר אַתָּה! אני פשוט נמסה.",
+          "next": "L5_MOM",
+          "playerAudioId": "p_l4m_b"
+        }
+      ]
+    },
+    "L4_FUTURE": {
+      "stage": 1,
+      "layer": 4,
+      "pose": "crazy",
+      "moodShiftPose": "normal_sweet",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "crazy",
+      "audioId": "n_l4_future",
+      "text": "כבר ראיתי בחלום איך יקראו לילדה שלנו — לונה! יפה, נכון? חחח טוב, אולי נמהר קצת.",
+      "tts": "כבר ראיתי בחלום איך יקראו לילדה שלנו — לוּנָה! יפה, נכון? [chuckles] טוב, אולי נמהר קצת.",
+      "thought": "עוד לא הגיעו המנות הראשונות וכבר יש לנו בת בשם לונה!",
+      "choices": [
+        {
+          "id": "c_l4f_a",
+          "label": "וואו, בואי נעצור, זה ממש מלחיץ אותי.",
+          "playerTts": "וואו, בואי נעצור, זה ממש מלחיץ אותי.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_l4f_a",
+          "reactText": "מלחיץ אותך?! אתה מפחד מאהבת אמת!",
+          "reactTts": "מלחיץ אוֹתְךָ?! אַתָּה מפחד מאהבת אמת!",
+          "next": "L5_BILL",
+          "playerAudioId": "p_l4f_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l4f_b",
+          "label": "לונה זה שם קסום, מתאים לאנרגיה שלך.",
+          "playerTts": "לוּנָה זה שם קסום, מתאים לאנרגיה שֶׁלָּךְ.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_l4f_b",
+          "reactText": "יייש! ידעתי שגם אתה הרגשת את החזון!",
+          "reactTts": "יייש! ידעתי שגם אַתָּה הִרְגַּשְׁתָּ את החזון!",
+          "next": "L5_MOM",
+          "playerAudioId": "p_l4f_b"
+        },
+        {
+          "id": "c_l4f_c",
+          "label": "שם מהמם, רק נספיק קודם דייט שני.",
+          "playerTts": "שם מהמם, רק נספיק קודם דֵּייט שני.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_l4f_c",
+          "reactText": "חחח ברור, צעד אחר צעד... אבל מהר.",
+          "reactTts": "[chuckles] ברור, צעד אחר צעד... אבל מהר.",
+          "next": "L5_BILL",
+          "playerAudioId": "p_l4f_c"
+        }
+      ]
+    },
+    "L5_MOM": {
+      "stage": 1,
+      "layer": 5,
+      "pose": "flirty_smug",
+      "moodShiftPose": "crazy",
+      "listenPose": "flirty_smug",
+      "audioId": "n_l5_mom",
+      "text": "מחר יש לי מעגל תופים במדבר. תבוא איתי לנקות קארמה זוגית?",
+      "tts": "מחר יש לי מעגל תופים במדבר. תָּבוֹא איתי לנקות קַארְמָה זוגית?",
+      "thought": "מעגל תופים במדבר אחרי דייט ראשון?!",
+      "choices": [
+        {
+          "id": "c_l5m_a",
+          "label": "אני ממש לא הטיפוס של מעגלי תופים.",
+          "playerTts": "אני ממש לא הטיפוס של מעגלי תופים.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l5m_a",
+          "reactText": "לא הטיפוס?! סגרת לי את התדר לגמרי!",
+          "reactTts": "לא הטיפוס?! סָגַרְתָּ לי את התדר לגמרי!",
+          "next": "STAGE_CLEAR_1",
+          "playerAudioId": "p_l5m_a"
+        },
+        {
+          "id": "c_l5m_b",
+          "label": "איתך אני זורם גם למדבר, תביאי לי תוף.",
+          "playerTts": "אִתָּךְ אני זורם גם למדבר, תָּבִיאִי לי תוף.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_l5m_b",
+          "reactText": "אוי, איזו זרימה! המדבר מחכה לנו.",
+          "reactTts": "אוי, איזו זרימה! המדבר מחכה לנו.",
+          "next": "STAGE_CLEAR_1",
+          "playerAudioId": "p_l5m_b"
+        },
+        {
+          "id": "c_l5m_c",
+          "label": "ברור, נעשה שם גם מדיטציה בשקיעה.",
+          "playerTts": "ברור, נעשה שם גם מדיטציה בשקיעה.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_l5m_c",
+          "reactText": "אמאל׳ה, אני מתעלפת ממך!",
+          "reactTts": "אִימָאלֶ'ה, אני מתעלפת מִמְּךָ!",
+          "next": "STAGE_CLEAR_1",
+          "playerAudioId": "p_l5m_c"
+        }
+      ]
+    },
+    "L5_BILL": {
+      "stage": 1,
+      "layer": 5,
+      "pose": "eye_roll",
+      "moodShiftPose": "leaning_close",
+      "listenPose": "eye_roll",
+      "audioId": "n_l5_bill",
+      "text": "החשבון יצא 222 שקל! זה מספר מלאכים, סימן שנועדת לשלם על שנינו.",
+      "tts": "החשבון יצא מאתיים עשרים ושתיים שקל! זה מספר מלאכים, סימן שֶׁנּוֹעַדְתָּ לשלם על שנינו.",
+      "thought": "מספר מלאכים של 222 שקל על חשבוני...",
+      "choices": [
+        {
+          "id": "c_l5b_a",
+          "label": "אם זה מספר מלאכים, בואי נתחלק בברכה חצי־חצי.",
+          "playerTts": "אם זה מספר מלאכים, בואי נתחלק בברכה חצי חצי.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_l5b_a",
+          "reactText": "חצי חצי?! קמצנות חוסמת שפע ביקום!",
+          "reactTts": "חצי חצי?! קמצנות חוסמת שפע ביקום!",
+          "next": "STAGE_CLEAR_1",
+          "playerAudioId": "p_l5b_a"
+        },
+        {
+          "id": "c_l5b_b",
+          "label": "על היקום אי אפשר להתווכח, החשבון עליי.",
+          "playerTts": "על היקום אי אפשר להתווכח, החשבון עָלַי.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_l5b_b",
+          "reactText": "נדיב ומחובר! עברת את המסעדה באור גדול.",
+          "reactTts": "נדיב ומחובר! עָבַרְתָּ את המסעדה באור גדול.",
+          "next": "STAGE_CLEAR_1",
+          "playerAudioId": "p_l5b_b",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l5b_c",
+          "label": "מספרי מלאכים זה שטויות, אבל בסדר.",
+          "playerTts": "מספרי מלאכים זה שטויות, אבל בסדר.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l5b_c",
+          "reactText": "שטויות?! אל תקלל את המלאכים שלי!",
+          "reactTts": "שטויות?! אל תְּקַלֵּל את המלאכים שלי!",
+          "next": "STAGE_CLEAR_1",
+          "playerAudioId": "p_l5b_c"
+        }
+      ]
+    },
+    "S2_L1_BARTENDER": {
+      "stage": 2,
+      "layer": 1,
+      "pose": "suspicious",
+      "moodShiftPose": "jealous",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "leaning_close",
+      "audioId": "n_s2_l1",
+      "text": "וואי, הברמן מזג לך את המשקה עם אנרגיה מוזרה. יש לך משהו לספר לי? חחח סתם תחושה.",
+      "tts": "וואי, הַבַּרְמֶן מזג לְךָ את המשקה עם אנרגיה מוזרה. יש לְךָ משהו לספר לי? [chuckles] סתם תחושה.",
+      "thought": "הוא פשוט מזג בירה מהברז!",
+      "choices": [
+        {
+          "id": "c_s2_l1_a",
+          "label": "האנרגיה המוזרה היחידה היא כמה אני מתרגש ממך.",
+          "playerTts": "האנרגיה המוזרה היחידה היא כמה אני מתרגש מִמֵּךְ.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l1_a",
+          "reactText": "אוי, ההתרגשות שלך ממש מחממת לי את הלב!",
+          "reactTts": "אוי, ההתרגשות שֶׁלְּךָ ממש מחממת לי את הלב!",
+          "next": "S2_L2_PASSERBY",
+          "playerAudioId": "p_s2_l1_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s2_l1_b",
+          "label": "הוא סתם ברמן, אל תכניסי דרמה.",
+          "playerTts": "הוא סתם בַּרְמֶן, אל תַּכְנִיסִי דרמה.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_s2_l1_b",
+          "reactText": "דרמה?! אני רגישה לתדרים, לא דרמטית!",
+          "reactTts": "דרמה?! אני רגישה לתדרים, לא דרמטית!",
+          "next": "S2_L2_MUSIC_PHONE",
+          "playerAudioId": "p_s2_l1_b",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s2_l1_c",
+          "label": "אולי נברך על הכוסות וננקה את האווירה.",
+          "playerTts": "אולי נברך על הכוסות וננקה את האווירה.",
+          "isTrap": false,
+          "reactPose": "nervous_laugh",
+          "reactAudioId": "r_s2_l1_c",
+          "reactText": "רעיון מהמם! אתה ממש לומד מהר.",
+          "reactTts": "רעיון מהמם! אַתָּה ממש לומד מהר.",
+          "next": "S2_L2_MUSIC_PHONE",
+          "playerAudioId": "p_s2_l1_c"
+        }
+      ]
+    },
+    "S2_L2_PASSERBY": {
+      "stage": 2,
+      "layer": 2,
+      "pose": "jealous",
+      "moodShiftPose": "crazy",
+      "listenPose": "suspicious",
+      "audioId": "n_s2_l2p",
+      "text": "הבחורה ההיא עם השמלה האדומה ממש שאבה לך את האנרגיה עכשיו! למה הבטת בה?",
+      "tts": "הבחורה ההיא עם השמלה האדומה ממש שאבה לְךָ את האנרגיה עכשיו! למה הִבַּטְתָּ בה?",
+      "thought": "היא עמדה בדיוק מול שלט השירותים!",
+      "choices": [
+        {
+          "id": "c_s2_l2p_a",
+          "label": "לא שאבו לי כלום, סתם הסתכלתי בחדר.",
+          "playerTts": "לא שאבו לי כלום, סתם הסתכלתי בחדר.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_s2_l2p_a",
+          "reactText": "ערפדית אנרגיה מול הפרצוף שלי ואתה אדיש?!",
+          "reactTts": "ערפדית אנרגיה מול הפרצוף שלי וְאַתָּה אדיש?!",
+          "next": "S2_L3_PAST",
+          "playerAudioId": "p_s2_l2p_a",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s2_l2p_b",
+          "label": "איזו שמלה אדומה? ראיתי רק את הכחול שלך.",
+          "playerTts": "איזו שמלה אדומה? ראיתי רק את הכחול שֶׁלָּךְ.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s2_l2p_b",
+          "reactText": "אוי, תשובה של נשמה מוארת!",
+          "reactTts": "אוי, תשובה של נשמה מוארת!",
+          "next": "S2_L3_SHOTS",
+          "playerAudioId": "p_s2_l2p_b"
+        },
+        {
+          "id": "c_s2_l2p_c",
+          "label": "הגנתי על ההילה שלי, אני ממוקד רק בך.",
+          "playerTts": "הֵגַנְתִּי על הַהִילָּה שלי, אני ממוקד רק בָּךְ.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l2p_c",
+          "reactText": "איזה מלך! ככה שומרים על קשר קדוש.",
+          "reactTts": "איזה מלך! ככה שומרים על קשר קדוש.",
+          "next": "S2_L3_SHOTS",
+          "playerAudioId": "p_s2_l2p_c",
+          "handGesture": "hand_shrug"
+        }
+      ]
+    },
+    "S2_L2_MUSIC_PHONE": {
+      "stage": 2,
+      "layer": 2,
+      "pose": "leaning_close",
+      "moodShiftPose": "crazy",
+      "listenPose": "eye_roll",
+      "audioId": "n_s2_l2m",
+      "text": "הטלפון שלך צלצל בדיוק באמצע השיר שלנו! מי מפריעה לחיבור הקוסמי שלנו?!",
+      "tts": "הטלפון שֶׁלְּךָ צלצל בדיוק באמצע השיר שלנו! מי מפריעה לחיבור הקוסמי שלנו?!",
+      "thought": "ממתי זה ״השיר שלנו״? אנחנו מכירים שעה וחצי!",
+      "choices": [
+        {
+          "id": "c_s2_l2m_a",
+          "label": "שם אותו על מצב טיסה עכשיו, רק את והמוזיקה.",
+          "playerTts": "שם אותו על מצב טיסה עכשיו, רק אַתְּ והמוזיקה.",
+          "isTrap": false,
+          "reactPose": "nervous_laugh",
+          "reactAudioId": "r_s2_l2m_a",
+          "reactText": "וואו, תודה! עכשיו אני נושמת.",
+          "reactTts": "וואו, תודה! עכשיו אני נושמת.",
+          "next": "S2_L3_SHOTS",
+          "playerAudioId": "p_s2_l2m_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s2_l2m_b",
+          "label": "זו שיחה חשובה, אני חייב להציץ שנייה.",
+          "playerTts": "זו שיחה חשובה, אני חייב להציץ שנייה.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s2_l2m_b",
+          "reactText": "שיחה יותר חשובה מהגורל שלנו?! בוגד!",
+          "reactTts": "שיחה יותר חשובה מהגורל שלנו?! בוגד!",
+          "next": "S2_L3_PAST",
+          "playerAudioId": "p_s2_l2m_b",
+          "handGesture": "hand_calm"
+        }
+      ]
+    },
+    "S2_L3_SHOTS": {
+      "stage": 2,
+      "layer": 3,
+      "pose": "normal_talk",
+      "moodShiftPose": "suspicious",
+      "listenPose": "suspicious",
+      "audioId": "n_s2_l3s",
+      "text": "בוא נשתה קוקטייל עם קריסטל רוז־קוורץ ליד הכוס. אתה פתוח לאהבה בלי פחד?",
+      "tts": "בוא נשתה קוֹקְטֵייל עם קְרִיסְטָל רוֹז קְווֹרְץ ליד הכוס. אַתָּה פתוח לאהבה בלי פחד?",
+      "thought": "היא שלפה קריסטל אמיתי מהתיק והניחה על השולחן!",
+      "choices": [
+        {
+          "id": "c_s2_l3s_a",
+          "label": "פתוח לגמרי, לחיים לאהבה אמיתית.",
+          "playerTts": "פתוח לגמרי, לחיים לאהבה אמיתית.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l3s_a",
+          "reactText": "אוי! הקריסטל אפילו התחמם מרוב אנרגיה!",
+          "reactTts": "אוי! הַקְּרִיסְטָל אפילו התחמם מרוב אנרגיה!",
+          "next": "S2_L4_TOAST",
+          "playerAudioId": "p_s2_l3s_a"
+        },
+        {
+          "id": "c_s2_l3s_b",
+          "label": "האבן הזאת לא באמת עושה משהו, אבל לחיים.",
+          "playerTts": "האבן הזאת לא באמת עושה משהו, אבל לחיים.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_s2_l3s_b",
+          "reactText": "קראת לרוז־קוורץ שלי סתם אבן?! חילול קודש!",
+          "reactTts": "קָרָאתָ לְרוֹז קְווֹרְץ שלי סתם אבן?! חילול קודש!",
+          "next": "S2_L4_DANCE",
+          "playerAudioId": "p_s2_l3s_b",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s2_l3s_c",
+          "label": "אפילו לא צריך קריסטל כשאני יושב מולך.",
+          "playerTts": "אפילו לא צריך קְרִיסְטָל כשאני יושב מוּלֵךְ.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s2_l3s_c",
+          "reactText": "דייי! אני הולכת לכתוב עליך ביומן התודות!",
+          "reactTts": "דייי! אני הולכת לכתוב עָלֶיךָ ביומן התודות!",
+          "next": "S2_L4_TOAST",
+          "playerAudioId": "p_s2_l3s_c",
+          "handGesture": "hand_calm"
+        }
+      ]
+    },
+    "S2_L3_PAST": {
+      "stage": 2,
+      "layer": 3,
+      "pose": "crazy",
+      "moodShiftPose": "jealous",
+      "listenPose": "leaning_close",
+      "audioId": "n_s2_l3p",
+      "text": "שמתי לב ששילבת ידיים. בסדנת שפת הגוף למדתי שזה סימן שאתה מסתיר אמת אפלה!",
+      "tts": "שמתי לב שֶׁשִּׁלַּבְתָּ ידיים. בסדנת שפת הגוף למדתי שזה סימן שֶׁאַתָּה מַסְתִּיר אמת אפלה!",
+      "thought": "פשוט היה לי קצת קריר מהמזגן!",
+      "choices": [
+        {
+          "id": "c_s2_l3p_a",
+          "label": "קר פה מהמזגן, אל תעשי מזה טלנובלה.",
+          "playerTts": "קר פה מהמזגן, אל תַּעֲשִׂי מזה טֶלֶנוֹבֶלָה.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_s2_l3p_a",
+          "reactText": "טלנובלה?! אני קוראת את הנשמה שלך!",
+          "reactTts": "טֶלֶנוֹבֶלָה?! אני קוראת את הנשמה שֶׁלְּךָ!",
+          "next": "S2_L4_DANCE",
+          "playerAudioId": "p_s2_l3p_a",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s2_l3p_b",
+          "label": "הנה, ידיים פתוחות — אין לי שום סוד ממך.",
+          "playerTts": "הנה, ידיים פתוחות — אין לי שום סוד מִמֵּךְ.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l3p_b",
+          "reactText": "או! עכשיו האנרגיה זורמת בינינו בחופשיות.",
+          "reactTts": "או! עכשיו האנרגיה זורמת בינינו בחופשיות.",
+          "next": "S2_L4_TOAST",
+          "playerAudioId": "p_s2_l3p_b"
+        },
+        {
+          "id": "c_s2_l3p_c",
+          "label": "האמת האפלה היחידה היא שאני כבר מאוהב.",
+          "playerTts": "האמת האפלה היחידה היא שאני כבר מאוהב.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s2_l3p_c",
+          "reactText": "אוי, איזה רומנטי! סלחתי על הכול.",
+          "reactTts": "אוי, איזה רומנטי! סלחתי על הכול.",
+          "next": "S2_L4_DANCE",
+          "playerAudioId": "p_s2_l3p_c",
+          "handGesture": "hand_shrug"
+        }
+      ]
+    },
+    "S2_L4_DANCE": {
+      "stage": 2,
+      "layer": 4,
+      "pose": "normal_sweet",
+      "moodShiftPose": "suspicious",
+      "listenPose": "eye_roll",
+      "audioId": "n_s2_l4d",
+      "text": "בוא נרקוד סלואו בלי מוזיקה, רק לפי פעימות הלב שלנו! אתה איתי?",
+      "tts": "בוא נרקוד סְלוֹאוּ בלי מוזיקה, רק לפי פעימות הלב שלנו! אַתָּה איתי?",
+      "thought": "באמצע בר רועש בלי מוזיקה?! טוב, שיהיה.",
+      "choices": [
+        {
+          "id": "c_s2_l4d_a",
+          "label": "פדיחה לרקוד פה ככה מול כולם.",
+          "playerTts": "פַּדִיחָה לרקוד פה ככה מול כולם.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_s2_l4d_a",
+          "reactText": "פדיחה ממני?! תתבייש, סגרת לי את הלב!",
+          "reactTts": "פַּדִיחָה ממני?! תִּתְבַּיֵּשׁ, סָגַרְתָּ לי את הלב!",
+          "next": "S2_L5_LEAVE",
+          "playerAudioId": "p_s2_l4d_a",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s2_l4d_b",
+          "label": "יאללה, בואי, שלא יהיה אכפת לנו מאף אחד.",
+          "playerTts": "יאללה, בואי, שלא יהיה אכפת לנו מאף אחד.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l4d_b",
+          "reactText": "יש! אנחנו כמו סרט צרפתי!",
+          "reactTts": "יש! אנחנו כמו סרט צרפתי!",
+          "next": "S2_L5_LEAVE",
+          "playerAudioId": "p_s2_l4d_b"
+        }
+      ]
+    },
+    "S2_L4_TOAST": {
+      "stage": 2,
+      "layer": 4,
+      "pose": "leaning_close",
+      "moodShiftPose": "crazy",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "suspicious",
+      "audioId": "n_s2_l4t",
+      "text": "לחיים! אגב, המזל שלך והמזל שלי זה או אהבת חיינו או אסון טוטאלי. חחח איזה מרגש!",
+      "tts": "לחיים! אגב, המזל שֶׁלְּךָ והמזל שלי זה או אהבת חיינו או אסון טוֹטָאלִי. [chuckles] איזה מרגש!",
+      "thought": "למה אין באמצע?! רק חתונה או אסון!",
+      "choices": [
+        {
+          "id": "c_s2_l4t_a",
+          "label": "אז אנחנו הולכים על אהבת חיינו, ברור.",
+          "playerTts": "אז אנחנו הולכים על אהבת חיינו, ברור.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s2_l4t_a",
+          "reactText": "ידעתי שהכוכבים בעדנו הערב!",
+          "reactTts": "ידעתי שהכוכבים בעדנו הערב!",
+          "next": "S2_L5_LEAVE",
+          "playerAudioId": "p_s2_l4t_a"
+        },
+        {
+          "id": "c_s2_l4t_b",
+          "label": "בואי נזרום בלי לחץ של אסטרולוגיה.",
+          "playerTts": "בואי נזרום בלי לחץ של אסטרולוגיה.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s2_l4t_b",
+          "reactText": "מתעלם מהמפה האסטרולוגית?! אתה מזמין אסון!",
+          "reactTts": "מִתְעַלֵּם מהמפה האסטרולוגית?! אַתָּה מזמין אסון!",
+          "next": "S2_L5_LEAVE",
+          "playerAudioId": "p_s2_l4t_b",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s2_l4t_c",
+          "label": "איתך אפילו אסון ירגיש כמו הרפתקה.",
+          "playerTts": "אִתָּךְ אפילו אסון ירגיש כמו הרפתקה.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l4t_c",
+          "reactText": "אוי, איזה משורר! הרגת אותי.",
+          "reactTts": "אוי, איזה משורר! הָרַגְתָּ אותי.",
+          "next": "S2_L5_LEAVE",
+          "playerAudioId": "p_s2_l4t_c",
+          "handGesture": "hand_shrug"
+        }
+      ]
+    },
+    "S2_L5_LEAVE": {
+      "stage": 2,
+      "layer": 5,
+      "pose": "normal_talk",
+      "moodShiftPose": "jealous",
+      "listenPose": "leaning_close",
+      "audioId": "n_s2_l5",
+      "text": "בוא נצא לשבת בחוץ מתחת לירח. רק תגיד — למה הסתכלת על השעון, ממהר למישהי?",
+      "tts": "בוא נצא לשבת בחוץ מתחת לירח. רק תגיד — למה הִסְתַּכַּלְתָּ על השעון, ממהר למישהי?",
+      "thought": "רק בדקתי אם עוד יש אור שקיעה!",
+      "choices": [
+        {
+          "id": "c_s2_l5_a",
+          "label": "סתם, מחר יש לי יום ארוך בעבודה.",
+          "playerTts": "סתם, מחר יש לי יום ארוך בעבודה.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_s2_l5_a",
+          "reactText": "עבודה?! אתה חותך לי את הלילה הקסום?!",
+          "reactTts": "עבודה?! אַתָּה חותך לי את הלילה הקסום?!",
+          "next": "STAGE_CLEAR_2",
+          "playerAudioId": "p_s2_l5_a",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s2_l5_b",
+          "label": "לא מאמין שכבר עברו שעתיים, הזמן טס איתך.",
+          "playerTts": "לא מאמין שכבר עברו שעתיים, הזמן טס אִתָּךְ.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s2_l5_b",
+          "reactText": "כי איתנו הזמן עוצר! בוא החוצה.",
+          "reactTts": "כי איתנו הזמן עוצר! בוא החוצה.",
+          "next": "STAGE_CLEAR_2",
+          "playerAudioId": "p_s2_l5_b",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s2_l5_c",
+          "label": "בדקתי מתי שעת המשאלות, בשבילנו.",
+          "playerTts": "בדקתי מתי שעת המשאלות, בשבילנו.",
+          "isTrap": false,
+          "reactPose": "nervous_laugh",
+          "reactAudioId": "r_s2_l5_c",
+          "reactText": "חחח אוי, אתה פשוט קוסם!",
+          "reactTts": "[chuckles] אוי, אַתָּה פשוט קוסם!",
+          "next": "STAGE_CLEAR_2",
+          "playerAudioId": "p_s2_l5_c"
+        }
+      ]
+    },
+    "S3_L1_JOGGER": {
+      "stage": 3,
+      "layer": 1,
+      "pose": "suspicious",
+      "moodShiftPose": "jealous",
+      "listenPose": "leaning_close",
+      "audioId": "n_s3_l1",
+      "text": "ראית שחתול שחור עבר פה ברחוב?! ואתה אפילו לא ירקת שלוש פעמים! זה סימן!",
+      "tts": "רָאִיתָ שחתול שחור עבר פה ברחוב?! וְאַתָּה אפילו לא יָרַקְתָּ שלוש פעמים! זה סימן!",
+      "thought": "זה היה חתול אפור בכלל, והוא סתם חיפש טונה!",
+      "choices": [
+        {
+          "id": "c_s3_l1_a",
+          "label": "טפו טפו טפו, הנה — העיקר שתהיי רגועה.",
+          "playerTts": "טפו טפו טפו, הנה — העיקר שֶׁתִּהְיִי רגועה.",
+          "isTrap": false,
+          "reactPose": "nervous_laugh",
+          "reactAudioId": "r_s3_l1_a",
+          "reactText": "חחח תודה! אי אפשר לקחת סיכונים.",
+          "reactTts": "[chuckles] תודה! אי אפשר לקחת סיכונים.",
+          "next": "S3_L2_WAITER",
+          "playerAudioId": "p_s3_l1_a",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s3_l1_b",
+          "label": "חתול שחור אצלי זה דווקא מזל טוב.",
+          "playerTts": "חתול שחור אצלי זה דווקא מזל טוב.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s3_l1_b",
+          "reactText": "וואו, איזו גישה חיובית! אהבתי.",
+          "reactTts": "וואו, איזו גישה חיובית! אהבתי.",
+          "next": "S3_L2_WIND",
+          "playerAudioId": "p_s3_l1_b",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s3_l1_c",
+          "label": "די עם האמונות התפלות, אנחנו ב־2026.",
+          "playerTts": "די עם האמונות התפלות, אנחנו באלפיים עשרים ושש.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_s3_l1_c",
+          "reactText": "מזלזל בסימנים של היקום?! קח!",
+          "reactTts": "מזלזל בסימנים של היקום?! קַח!",
+          "next": "S3_L2_WIND",
+          "playerAudioId": "p_s3_l1_c",
+          "handGesture": "hand_calm"
+        }
+      ]
+    },
+    "S3_L2_WAITER": {
+      "stage": 3,
+      "layer": 2,
+      "pose": "normal_talk",
+      "moodShiftPose": "crazy",
+      "listenPose": "suspicious",
+      "audioId": "n_s3_l2w",
+      "text": "המלצר הפיל מפית לידך. בתורת הסימנים זה אומר שיש מישהי שמחכה לך בבית!",
+      "tts": "המלצר הפיל מפית לְיָדְךָ. בתורת הסימנים זה אומר שיש מישהי שמחכה לְךָ בבית!",
+      "thought": "למלצר פשוט החליק המגש, אין לי אף אחת בבית!",
+      "choices": [
+        {
+          "id": "c_s3_l2w_a",
+          "label": "היחידה שמחכה לי בבית זו הכרית שלי, נשבע.",
+          "playerTts": "היחידה שמחכה לי בבית זו הכרית שלי, נשבע.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s3_l2w_a",
+          "reactText": "חחח טוב, אז המפית סתם סימנה שגשוג!",
+          "reactTts": "[chuckles] טוב, אז המפית סתם סימנה שגשוג!",
+          "next": "S3_L3_FAIRY_LIGHTS",
+          "playerAudioId": "p_s3_l2w_a"
+        },
+        {
+          "id": "c_s3_l2w_b",
+          "label": "את מחפשת סימנים איפה שאין, זה מתיש.",
+          "playerTts": "אַתְּ מחפשת סימנים איפה שאין, זה מתיש.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_s3_l2w_b",
+          "reactText": "מתיש אותך?! הלב שלי פצוע עכשיו!",
+          "reactTts": "מתיש אוֹתְךָ?! הלב שלי פצוע עכשיו!",
+          "next": "S3_L3_NEIGHBOR",
+          "playerAudioId": "p_s3_l2w_b",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s3_l2w_c",
+          "label": "אולי זה סימן שצריך להזמין לנו עוד יין.",
+          "playerTts": "אולי זה סימן שצריך להזמין לנו עוד יין.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s3_l2w_c",
+          "reactText": "או! פרשנות גאונית, אני איתך.",
+          "reactTts": "או! פרשנות גאונית, אני אִתְּךָ.",
+          "next": "S3_L3_FAIRY_LIGHTS",
+          "playerAudioId": "p_s3_l2w_c",
+          "handGesture": "hand_shrug"
+        }
+      ]
+    },
+    "S3_L2_WIND": {
+      "stage": 3,
+      "layer": 2,
+      "pose": "leaning_close",
+      "moodShiftPose": "crazy",
+      "listenPose": "eye_roll",
+      "audioId": "n_s3_l2i",
+      "text": "הרוח נשבה פתאום מהים. הרגשת את הצמרמורת? זו הנשמה שלי קוראת לך!",
+      "tts": "הרוח נשבה פתאום מהים. הִרְגַּשְׁתָּ את הצמרמורת? זו הנשמה שלי קוראת לְךָ!",
+      "thought": "זו בריזה תל־אביבית רגילה, אבל אני זורם!",
+      "choices": [
+        {
+          "id": "c_s3_l2i_a",
+          "label": "הרגשתי לגמרי, יש פה קסם באוויר.",
+          "playerTts": "הרגשתי לגמרי, יש פה קסם באוויר.",
+          "isTrap": false,
+          "reactPose": "nervous_laugh",
+          "reactAudioId": "r_s3_l2i_a",
+          "reactText": "ידעתי! אנחנו פשוט על אותו גל!",
+          "reactTts": "ידעתי! אנחנו פשוט על אותו גל!",
+          "next": "S3_L3_FAIRY_LIGHTS",
+          "playerAudioId": "p_s3_l2i_a",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s3_l2i_b",
+          "label": "זו סתם רוח מהים, אל תתרגשי.",
+          "playerTts": "זו סתם רוח מהים, אל תִּתְרַגְּשִׁי.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s3_l2i_b",
+          "reactText": "אפס רומנטיקה! למה בכלל באת לדייט?!",
+          "reactTts": "אפס רומנטיקה! למה בכלל בָּאתָ לְדֵייט?!",
+          "next": "S3_L3_NEIGHBOR",
+          "playerAudioId": "p_s3_l2i_b",
+          "handGesture": "hand_calm"
+        }
+      ]
+    },
+    "S3_L3_FAIRY_LIGHTS": {
+      "stage": 3,
+      "layer": 3,
+      "pose": "normal_sweet",
+      "moodShiftPose": "suspicious",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "suspicious",
+      "audioId": "n_s3_l3f",
+      "text": "תסתכל על האורות מעלינו... בא לי שנביע משאלה זוגית עכשיו. רק תגיד שלא תבקש לברוח! חחח.",
+      "tts": "תסתכל על האורות מעלינו... בא לי שנביע משאלה זוגית עכשיו. רק תגיד שלא תְּבַקֵּשׁ לברוח! [chuckles]",
+      "thought": "המשאלה שלי היא לצאת מהדייט הזה עם שלוש לבבות.",
+      "choices": [
+        {
+          "id": "c_s3_l3f_a",
+          "label": "מבקש שנחזור לפה גם בשנה הבאה.",
+          "playerTts": "מבקש שנחזור לפה גם בשנה הבאה.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s3_l3f_a",
+          "reactText": "אוי, דמעות של אושר! אתה מדהים!",
+          "reactTts": "אוי, דמעות של אושר! אַתָּה מדהים!",
+          "next": "S3_L4_DESSERT",
+          "playerAudioId": "p_s3_l3f_a"
+        },
+        {
+          "id": "c_s3_l3f_b",
+          "label": "אני לא מביע משאלות בקול, זה מביך.",
+          "playerTts": "אני לא מביע משאלות בקול, זה מביך.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_s3_l3f_b",
+          "reactText": "מביך?! בטח ביקשת מישהי אחרת!",
+          "reactTts": "מביך?! בטח בִּקַּשְׁתָּ מישהי אחרת!",
+          "next": "S3_L4_NEIGHBOR_TABLE",
+          "playerAudioId": "p_s3_l3f_b",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s3_l3f_c",
+          "label": "המשאלה שלי כבר התגשמה הערב.",
+          "playerTts": "המשאלה שלי כבר התגשמה הערב.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s3_l3f_c",
+          "reactText": "וואו, הפכת לי את כל הצ׳אקרות לוורוד!",
+          "reactTts": "וואו, הָפַכְתָּ לי את כל הַצַּ'אקְרוֹת לוורוד!",
+          "next": "S3_L4_DESSERT",
+          "playerAudioId": "p_s3_l3f_c",
+          "handGesture": "hand_shrug"
+        }
+      ]
+    },
+    "S3_L3_NEIGHBOR": {
+      "stage": 3,
+      "layer": 3,
+      "pose": "crazy",
+      "moodShiftPose": "jealous",
+      "listenPose": "leaning_close",
+      "audioId": "n_s3_l3n",
+      "text": "האישה בשולחן ליד לובשת טורקיז, בדיוק הצבע שחלמתי עליו! היא שלוחה של האקסית שלך?!",
+      "tts": "האישה בשולחן ליד לובשת טוּרְקִיז, בדיוק הצבע שחלמתי עליו! היא שלוחה של הָאֵקְסִית שֶׁלְּךָ?!",
+      "thought": "איך הצבע של החולצה שלה קשור לאקסית שלי?!",
+      "choices": [
+        {
+          "id": "c_s3_l3n_a",
+          "label": "נשמע שאת צריכה קצת אוויר, זה כבר מוגזם.",
+          "playerTts": "נשמע שֶׁאַתְּ צריכה קצת אוויר, זה כבר מוגזם.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_s3_l3n_a",
+          "reactText": "קורא לי משוגעת?! נגמר לי הסבלנות!",
+          "reactTts": "קורא לי משוגעת?! נגמרה לי הסבלנות!",
+          "next": "S3_L4_NEIGHBOR_TABLE",
+          "playerAudioId": "p_s3_l3n_a",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s3_l3n_b",
+          "label": "הטורקיז זה בכלל סימן למזל טוב בשבילנו.",
+          "playerTts": "הַטּוּרְקִיז זה בכלל סימן למזל טוב בשבילנו.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s3_l3n_b",
+          "reactText": "וואלה?! אבן טורקיז באמת מגנה מעין הרע!",
+          "reactTts": "וואלה?! אבן טוּרְקִיז באמת מגנה מעין הרע!",
+          "next": "S3_L4_DESSERT",
+          "playerAudioId": "p_s3_l3n_b",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s3_l3n_c",
+          "label": "אין פה שום שלוחה, רק אני ואת.",
+          "playerTts": "אין פה שום שלוחה, רק אני וְאַתְּ.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s3_l3n_c",
+          "reactText": "נכון! אף אחת לא תפריד בינינו!",
+          "reactTts": "נכון! אף אחת לא תפריד בינינו!",
+          "next": "S3_L4_DESSERT",
+          "playerAudioId": "p_s3_l3n_c"
+        }
+      ]
+    },
+    "S3_L4_DESSERT": {
+      "stage": 3,
+      "layer": 4,
+      "pose": "normal_sweet",
+      "moodShiftPose": "suspicious",
+      "listenPose": "eye_roll",
+      "audioId": "n_s3_l4d",
+      "text": "לקינוח נזמין קרם ברולה ונשבור את הסוכר יחד, כמו שבועת נשמות. זורם?",
+      "tts": "לקינוח נזמין קְרֶם בְּרוּלֶה ונשבור את הסוכר יחד, כמו שבועת נשמות. זורם?",
+      "thought": "שבועת נשמות על קרם ברולה — לפחות הקינוח טעים.",
+      "choices": [
+        {
+          "id": "c_s3_l4d_a",
+          "label": "זורם לגמרי, תביאי שתי כפיות.",
+          "playerTts": "זורם לגמרי, תָּבִיאִי שתי כפיות.",
+          "isTrap": false,
+          "reactPose": "nervous_laugh",
+          "reactAudioId": "r_s3_l4d_a",
+          "reactText": "יש! זה הרגע הכי רומנטי השנה!",
+          "reactTts": "יש! זה הרגע הכי רומנטי השנה!",
+          "next": "S3_L5_CLIMAX",
+          "playerAudioId": "p_s3_l4d_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s3_l4d_b",
+          "label": "אפשר סתם לאכול קינוח בלי שבועות?",
+          "playerTts": "אפשר סתם לאכול קינוח בלי שבועות?",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_s3_l4d_b",
+          "reactText": "מפחד מהתחייבות אפילו מול קינוח?! חצוף!",
+          "reactTts": "מפחד מהתחייבות אפילו מול קינוח?! חצוף!",
+          "next": "S3_L5_CLIMAX",
+          "playerAudioId": "p_s3_l4d_b",
+          "handGesture": "hand_explain"
+        }
+      ]
+    },
+    "S3_L4_NEIGHBOR_TABLE": {
+      "stage": 3,
+      "layer": 4,
+      "pose": "jealous",
+      "moodShiftPose": "crazy",
+      "listenPose": "leaning_close",
+      "audioId": "n_s3_l4n",
+      "text": "רגע, העיניים שלך ברחו לשנייה לשמיים. אתה מתפלל שהדייט ייגמר?!",
+      "tts": "רגע, העיניים שֶׁלְּךָ ברחו לשנייה לשמיים. אַתָּה מתפלל שֶׁהַדֵּייט ייגמר?!",
+      "thought": "ראיתי כוכב נופל, אבל עדיף לא להסתבך!",
+      "choices": [
+        {
+          "id": "c_s3_l4n_a",
+          "label": "הודיתי ליקום ששלח לי אותך.",
+          "playerTts": "הודיתי ליקום ששלח לי אוֹתָךְ.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s3_l4n_a",
+          "reactText": "אוי, הלב שלי! אתה פשוט נדיר!",
+          "reactTts": "אוי, הלב שלי! אַתָּה פשוט נדיר!",
+          "next": "S3_L5_CLIMAX",
+          "playerAudioId": "p_s3_l4n_a",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s3_l4n_b",
+          "label": "סתם הסתכלתי למעלה, תפסיקי לנתח כל מצמוץ.",
+          "playerTts": "סתם הסתכלתי למעלה, תַּפְסִיקִי לנתח כל מצמוץ.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s3_l4n_b",
+          "reactText": "מסתיר ממני רגשות?! האנרגיה שלך מתרסקת!",
+          "reactTts": "מַסְתִּיר ממני רגשות?! האנרגיה שֶׁלְּךָ מתרסקת!",
+          "next": "S3_L5_CLIMAX",
+          "playerAudioId": "p_s3_l4n_b",
+          "handGesture": "hand_explain"
+        },
+        {
+          "id": "c_s3_l4n_c",
+          "label": "חיפשתי כוכב נופל בשביל משאלה עלינו.",
+          "playerTts": "חיפשתי כוכב נופל בשביל משאלה עלינו.",
+          "isTrap": false,
+          "reactPose": "normal_sweet",
+          "reactAudioId": "r_s3_l4n_c",
+          "reactText": "אוי, איזה מתוק! הכול נסלח.",
+          "reactTts": "אוי, איזה מתוק! הכול נסלח.",
+          "next": "S3_L5_CLIMAX",
+          "playerAudioId": "p_s3_l4n_c"
+        }
+      ]
+    },
+    "S3_L5_CLIMAX": {
+      "stage": 3,
+      "layer": 5,
+      "pose": "crazy",
+      "moodShiftPose": "flirty_smug",
+      "walkbackPose": "nervous_laugh",
+      "walkbackAt": 0.65,
+      "listenPose": "leaning_close",
+      "audioId": "n_s3_l5",
+      "text": "הירח מלא והתדר שלנו בשיא! תגיד — אנחנו נפגשים שוב מחר לריטריט זוגי? חחח או לקפה!",
+      "tts": "הירח מלא והתדר שלנו בשיא! תגיד — אנחנו נפגשים שוב מחר לְרִיטְרִיט זוגי? [chuckles] או לקפה!",
+      "thought": "אחרי הערב הזה אני בהחלט צריך קפה חזק.",
+      "choices": [
+        {
+          "id": "c_s3_l5_a",
+          "label": "קפה מחר בבוקר, ואחר כך היקום יחליט.",
+          "playerTts": "קפה מחר בבוקר, ואחר כך היקום יחליט.",
+          "isTrap": false,
+          "reactPose": "flirty_smug",
+          "reactAudioId": "r_s3_l5_a",
+          "reactText": "מושלם! היקום כבר החליט בעדנו.",
+          "reactTts": "מושלם! היקום כבר החליט בעדנו.",
+          "next": "END_EVAL",
+          "playerAudioId": "p_s3_l5_a",
+          "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_s3_l5_b",
+          "label": "נראה איך נרגיש בעוד שבוע.",
+          "playerTts": "נראה איך נרגיש בעוד שבוע.",
+          "isTrap": true,
+          "reactPose": "jealous",
+          "reactAudioId": "r_s3_l5_b",
+          "reactText": "עוד שבוע?! כשמרקורי ייסוג?! בום!",
+          "reactTts": "עוד שבוע?! כְּשֶׁמֶּרְקוּרִי ייסוג?! בּוּם!",
+          "next": "END_EVAL",
+          "playerAudioId": "p_s3_l5_b",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s3_l5_c",
+          "label": "מחר ריטריט, קפה ומה שבא לך.",
+          "playerTts": "מחר רִיטְרִיט, קפה ומה שבא לָךְ.",
+          "isTrap": false,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s3_l5_c",
+          "reactText": "יש!! אנחנו נשמות תאומות לנצח!",
+          "reactTts": "יש!! אנחנו נשמות תאומות לנצח!",
+          "next": "END_EVAL",
+          "playerAudioId": "p_s3_l5_c"
+        }
+      ]
+    }
+  },
+  "endings": {
+    "END_PERFECT": {
+      "title": "נשמות תאומות לנצח! ✨💍",
+      "subtitle": "שרדת את כל 3 השלבים עם 3 מתוך 3 חיים — ההילה שלך כבשה את שירה!",
+      "pose": "crazy",
+      "audioId": "e_perfect",
+      "text": "עברת כל מבחן קוסמי באור מושלם! כבר הזמנתי לנו זוג קריסטלים וטקס בשקיעה!",
+      "tts": "עָבַרְתָּ כל מבחן קוסמי באור מושלם! כבר הזמנתי לנו זוג קְרִיסְטָלִים וטקס בשקיעה!"
+    },
+    "END_SURVIVED": {
+      "title": "דייט שני... לניקוי קארמה! 🔮",
+      "subtitle": "חטפת קצת סטירות בדרך, אבל שרדת את כל התדרים של שירה!",
+      "pose": "suspicious",
+      "audioId": "e_survived",
+      "text": "שרדת, אבל יש לנו עוד עבודה אנרגטית. נצא לדייט שני — ואני מביאה מרווה!",
+      "tts": "שָׂרַדְתָּ, אבל יש לנו עוד עבודה אנרגטית. נצא לְדֵייט שני — ואני מביאה מרווה!"
+    },
+    "END_GAMEOVER": {
+      "title": "התדר נותק! 💔",
+      "subtitle": "נגמרו לך החיים — שירה חסמה אותך אנרגטית!",
+      "pose": "jealous",
+      "audioId": "e_gameover",
+      "text": "זהו, הקארמה אמרה את שלה! אני הולכת לעשות טקס טיהור מהדייט הזה!",
+      "tts": "זהו, הַקַּארְמָה אמרה את שלה! אני הולכת לעשות טקס טיהור מֵהַדֵּייט הזה!"
+    }
+  }
+}

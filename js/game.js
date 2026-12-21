@@ -20,21 +20,67 @@
   };
   const MIN_VISEME_HOLD_MS = 110;
 
-  const ASSET_V = "?v=10";
+  const ASSET_V = "?v=11";
+  const CHARACTERS = {
+    maya: {
+      id: "maya",
+      name: "מאיה",
+      age: 27,
+      storyUrl: "js/story.json",
+      mouthConfigUrl: "js/mouth_config.json",
+      lipsyncUrl: "js/lipsync.json",
+      spritePrefix: "assets/sprites/maya_",
+      mobilePrefix: "assets/maya_mobile/maya_",
+      mouthPrefix: "assets/mouths/mouth_",
+      audioPrefix: "assets/audio/"
+    },
+    roni: {
+      id: "roni",
+      name: "רוני",
+      age: 29,
+      storyUrl: "js/story_roni.json",
+      mouthConfigUrl: "js/mouth_config_roni.json",
+      lipsyncUrl: "js/lipsync_roni.json",
+      spritePrefix: "assets/sprites_roni/roni_",
+      mobilePrefix: "assets/roni_mobile/roni_",
+      mouthPrefix: "assets/mouths_roni/mouth_",
+      audioPrefix: "assets/audio_roni/"
+    },
+    shira: {
+      id: "shira",
+      name: "שירה",
+      age: 31,
+      storyUrl: "js/story_shira.json",
+      mouthConfigUrl: "js/mouth_config_shira.json",
+      lipsyncUrl: "js/lipsync_shira.json",
+      spritePrefix: "assets/sprites_shira/shira_",
+      mobilePrefix: "assets/shira_mobile/shira_",
+      mouthPrefix: "assets/mouths_shira/mouth_",
+      audioPrefix: "assets/audio_shira/"
+    }
+  };
+
   const mobileMq = window.matchMedia("(max-width: 768px)");
 
   function isMobileViewport() {
     return mobileMq.matches || window.innerWidth <= 768;
   }
 
-  function getSpriteUrl(poseName) {
+  function getActiveChar() {
+    return CHARACTERS[state.characterId] || CHARACTERS.maya;
+  }
+
+  function getSpriteUrl(poseName, charId) {
+    const ch = (charId && CHARACTERS[charId]) || getActiveChar();
     if (isMobileViewport()) {
-      return "assets/maya_mobile/maya_" + poseName + ".webp" + ASSET_V;
+      return ch.mobilePrefix + poseName + ".webp" + ASSET_V;
     }
-    return "assets/sprites/maya_" + poseName + ".png" + ASSET_V;
+    return ch.spritePrefix + poseName + ".png" + ASSET_V;
   }
 
   const state = {
+    characterId: "maya",
+    charCache: {},
     story: null,
     mouthConfig: null,
     lipsync: null,
@@ -70,7 +116,7 @@
 
   // Expose debug handle for automated QA verification
   window.__GAME_STATE__ = state;
-  window.__GAME_DEBUG__ = { setStageBg: (id) => { state.currentStage = id; setStageBg(id); playAmbientForStage(id); }, setPose: (p) => setPose(p), setMouthViseme: (v) => setMouthViseme(v) };
+  window.__GAME_DEBUG__ = { setStageBg: (id) => { state.currentStage = id; setStageBg(id); playAmbientForStage(id); }, setPose: (p) => setPose(p), setMouthViseme: (v) => setMouthViseme(v), selectCharacter: (cid) => selectCharacter(cid), getState: () => ({ characterId: state.characterId, currentStage: state.currentStage, currentNodeId: state.currentNodeId }) };
 
   // DOM Elements
   const el = {
@@ -114,6 +160,9 @@
     endQuote: document.getElementById("end-quote"),
     endStats: document.getElementById("end-stats"),
     btnPlayAgain: document.getElementById("btn-play-again"),
+    btnSwitchChar: document.getElementById("btn-switch-char"),
+    charCards: Array.from(document.querySelectorAll(".char-card")),
+    audioUnlockDesc: document.getElementById("audio-unlock-desc"),
     stageClearScreen: document.getElementById("stage-clear-screen"),
     stageClearBadge: document.getElementById("stage-clear-badge"),
     stageClearTitle: document.getElementById("stage-clear-title"),
@@ -146,25 +195,32 @@
   }
 
   // Immediately preload Maya sprites + Stage 1 assets on Home screen BEFORE Start is clicked
-  function startEarlyPreload() {
-    if (el.sprite) {
-      el.sprite.src = getSpriteUrl("normal_sweet");
+  const preloadedChars = {};
+  function preloadCharacterAssets(charId) {
+    const ch = CHARACTERS[charId] || CHARACTERS.maya;
+    if (el.sprite && state.characterId === ch.id) {
+      el.sprite.src = getSpriteUrl("normal_sweet", ch.id);
     }
-    // Priority 1: opening poses, Stage 1 BG/FG, and speaking mouths
-    PRIORITY_POSES.forEach(p => preloadImageUrl(getSpriteUrl(p)));
+    if (preloadedChars[ch.id]) return;
+    preloadedChars[ch.id] = true;
+    PRIORITY_POSES.forEach(p => preloadImageUrl(getSpriteUrl(p, ch.id)));
+    MOUTHS.forEach(m => preloadImageUrl(ch.mouthPrefix + m + ".png" + ASSET_V));
+    setTimeout(() => {
+      POSES.filter(p => !PRIORITY_POSES.includes(p)).forEach(p => preloadImageUrl(getSpriteUrl(p, ch.id)));
+    }, 200);
+  }
+
+  function startEarlyPreload() {
+    preloadCharacterAssets(state.characterId);
     preloadImageUrl("assets/bg/bg_cafe.jpg" + ASSET_V);
     preloadImageUrl("assets/fg/fg_cafe.webp" + ASSET_V);
-    MOUTHS.forEach(m => preloadImageUrl("assets/mouths/mouth_" + m + ".png" + ASSET_V));
-
-    // Priority 2: remaining poses, Stage 2/3 BG+FG, and POV hands (slightly deferred so Priority 1 wins bandwidth)
     setTimeout(() => {
-      POSES.filter(p => !PRIORITY_POSES.includes(p)).forEach(p => preloadImageUrl(getSpriteUrl(p)));
       preloadImageUrl("assets/bg/bg_bar.jpg" + ASSET_V);
       preloadImageUrl("assets/fg/fg_bar.webp" + ASSET_V);
       preloadImageUrl("assets/bg/bg_outdoor_restaurant.jpg" + ASSET_V);
       preloadImageUrl("assets/fg/fg_outdoor_restaurant.webp" + ASSET_V);
       HANDS.forEach(hh => preloadImageUrl("assets/hands/" + hh + ".png" + ASSET_V));
-    }, 150);
+    }, 200);
   }
 
   async function fetchJson(url, tries = 3) {
@@ -194,24 +250,99 @@
     }
   }
 
-  async function loadData() {
+  let sfxLoaded = false;
+  async function loadCharacterData(charId) {
+    const ch = CHARACTERS[charId] || CHARACTERS.maya;
+    if (state.charCache[ch.id]) {
+      const cached = state.charCache[ch.id];
+      if (state.characterId === ch.id) {
+        state.story = cached.story;
+        state.mouthConfig = cached.mouth;
+        state.lipsync = cached.lip;
+      }
+      return cached;
+    }
     const [story, mouth, lip] = await Promise.all([
-      fetchJson("js/story.json"),
-      fetchJson("js/mouth_config.json"),
-      fetchJson("js/lipsync.json")
+      fetchJson(ch.storyUrl),
+      fetchJson(ch.mouthConfigUrl),
+      fetchJson(ch.lipsyncUrl)
     ]);
-    state.story = story;
-    state.mouthConfig = mouth;
-    state.lipsync = lip;
+    const bundle = { story, mouth, lip };
+    state.charCache[ch.id] = bundle;
+    if (state.characterId === ch.id) {
+      state.story = story;
+      state.mouthConfig = mouth;
+      state.lipsync = lip;
+    }
+    return bundle;
+  }
 
-    try {
-      ["slap", "hit", "click", "good", "gameover", "win"].forEach(name => {
-        const a = new Audio("assets/sfx/" + name + ".mp3");
-        a.preload = "auto";
-        state.sfxCache[name] = a;
+  async function loadData() {
+    await loadCharacterData(state.characterId);
+    if (!sfxLoaded) {
+      sfxLoaded = true;
+      try {
+        ["slap", "hit", "click", "good", "gameover", "win"].forEach(name => {
+          const a = new Audio("assets/sfx/" + name + ".mp3");
+          a.preload = "auto";
+          state.sfxCache[name] = a;
+        });
+        setPose("normal_sweet");
+      } catch (e) { console.warn("preload issue", e); }
+    }
+  }
+
+  function selectCharacter(charId) {
+    if (!CHARACTERS[charId]) return;
+    state.characterId = charId;
+    const ch = getActiveChar();
+    el.charCards.forEach(card => {
+      const isSel = card.dataset.char === ch.id;
+      card.classList.toggle("selected", isSel);
+      card.setAttribute("aria-checked", isSel ? "true" : "false");
+    });
+    const label = "בוא נתחיל את הדייט עם " + ch.name + " 🍷";
+    if (el.btnStart) {
+      el.btnStart.dataset.label = label;
+      if (!el.btnStart.classList.contains("loading")) {
+        el.btnStart.textContent = label;
+      }
+    }
+    if (el.sprite) el.sprite.alt = ch.name;
+    if (el.audioUnlockDesc) {
+      el.audioUnlockDesc.textContent = "כדי לשמוע את הקול של " + ch.name + " ואת התגובות שלה בזמן הדייט, צריך ללחוץ כאן כדי לאשר לדפדפן להפעיל שמע.";
+    }
+    preloadCharacterAssets(ch.id);
+    if (state.charCache[ch.id]) {
+      const c = state.charCache[ch.id];
+      state.story = c.story;
+      state.mouthConfig = c.mouth;
+      state.lipsync = c.lip;
+      dataReady = Promise.resolve();
+    } else {
+      state.story = null;
+      dataReady = loadCharacterData(ch.id).then(() => {
+        setStartLoading(false);
+        if (pendingStart) { pendingStart = false; safeStartGame(); }
+      }).catch(err => {
+        console.error("Failed to load character data", err);
+        setStartLoading(false);
       });
-      setPose("normal_sweet");
-    } catch (e) { console.warn("preload issue", e); }
+    }
+  }
+
+  function returnToStartScreen() {
+    stopVoice();
+    stopAmbient();
+    clearTimers();
+    hidePovHand();
+    if (el.root) el.root.classList.add("on-start");
+    el.hud.classList.add("hidden");
+    el.bottomPanel.classList.add("hidden");
+    el.endScreen.classList.add("hidden");
+    if (el.stageClearScreen) el.stageClearScreen.classList.add("hidden");
+    closeShareModal();
+    el.startScreen.classList.remove("hidden");
   }
 
   function init() {
@@ -371,10 +502,23 @@
       try { playSfx("click"); } catch (e) {}
       safeStartGame();
     });
+    el.charCards.forEach(card => {
+      card.addEventListener("click", () => {
+        try { playSfx("click"); } catch (e) {}
+        selectCharacter(card.dataset.char);
+      });
+    });
+
+    if (el.btnSwitchChar) {
+      el.btnSwitchChar.addEventListener("click", () => {
+        try { playSfx("click"); } catch (e) {}
+        returnToStartScreen();
+      });
+    }
+
     el.btnRestart.addEventListener("click", () => {
-      unlockAudioSync({ primeVoice: !state.story });
       try { playSfx("click"); } catch (e) {}
-      safeStartGame();
+      returnToStartScreen();
     });
     if (el.btnUnlockAudio) {
       el.btnUnlockAudio.addEventListener("click", () => {
@@ -453,16 +597,18 @@
   }
 
   function getGameShareText() {
-    return "הצלחתי להיכנס לדייט עם מאיה... נראה אם תשרדו 3 שלבים (מסעדה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות! 😂👋 " + getShareUrl();
+    const name = getActiveChar().name;
+    return "הצלחתי להיכנס לדייט עם " + name + "... נראה אם תשרדו 3 שלבים (מסעדה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות! 😂👋 " + getShareUrl();
   }
 
   function getResultShareText() {
     const url = getShareUrl();
     const st = getStageObj(state.currentStage);
+    const name = getActiveChar().name;
     if (state.lastEndKey === "END_GAMEOVER") {
-      return "חטפתי 3 סטירות ממאיה ונפסלתי בשלב " + st.id + " (" + st.name + ") 😂👋 בואו לראות אם אתם שורדים את הדייט! " + url;
+      return "חטפתי 3 סטירות מ" + name + " ונפסלתי בשלב " + st.id + " (" + st.name + ") 😂👋 בואו לראות אם אתם שורדים את הדייט! " + url;
     }
-    return "שרדתי את כל 3 השלבים בדייט עם מאיה (מסעדה, בר ומסעדה בחוץ) עם " + state.lives + "/3 לבבות ו־" + state.slapsTaken + " סטירות! 😂🍷 חושבים שתעשו יותר טוב? " + url;
+    return "שרדתי את כל 3 השלבים בדייט עם " + name + " (מסעדה, בר ומסעדה בחוץ) עם " + state.lives + "/3 לבבות ו־" + state.slapsTaken + " סטירות! 😂🍷 חושבים שתעשו יותר טוב? " + url;
   }
 
   function buildWaUrl(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
@@ -498,7 +644,7 @@
   function setSpeaker(who) {
     const isPlayer = who === "player";
     el.dialogueBox.classList.toggle("player-speaking", isPlayer);
-    el.speakerName.textContent = isPlayer ? "אתה" : "מאיה";
+    el.speakerName.textContent = isPlayer ? "אתה" : getActiveChar().name;
     el.speakingDot.textContent = isPlayer ? "● מדבר..." : "● מדברת...";
   }
 
@@ -593,7 +739,7 @@
     const lvl = Math.max(1, Math.min(4, Math.round(level)));
     const key = (isTense ? "t" : "s") + lvl;
 
-    const targetSrc = "assets/mouths/mouth_" + key + ".png" + ASSET_V;
+    const targetSrc = getActiveChar().mouthPrefix + key + ".png" + ASSET_V;
     if (!el.mouth.getAttribute("src") || el.mouth.getAttribute("src") !== targetSrc) {
       el.mouth.setAttribute("src", targetSrc);
     }
@@ -619,7 +765,7 @@
       state.activeClipId = clipId;
       state.walkbackTriggered = false;
       const audio = state.voiceAudio;
-      audio.src = "assets/audio/" + clipId + ".mp3";
+      audio.src = getActiveChar().audioPrefix + clipId + ".mp3" + ASSET_V;
       audio.muted = state.muted;
       el.speakingDot.classList.remove("hidden");
 
