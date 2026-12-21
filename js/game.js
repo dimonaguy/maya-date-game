@@ -18,9 +18,14 @@
     2: "assets/sfx/ambient_bar.mp3",
     3: "assets/sfx/ambient_restaurant.mp3"
   };
+  const STAGE_AMBIENT_MAP_SHIRA = {
+    1: "assets/sfx/ambient_restaurant_shira.mp3",
+    2: "assets/sfx/ambient_bar_shira.mp3",
+    3: "assets/sfx/ambient_restaurant_shira.mp3"
+  };
   const MIN_VISEME_HOLD_MS = 110;
 
-  const ASSET_V = "?v=11";
+  const ASSET_V = "?v=12";
   const CHARACTERS = {
     maya: {
       id: "maya",
@@ -399,7 +404,8 @@
   } catch (e) {}
 
   function playAmbientForStage(stageId) {
-    const src = STAGE_AMBIENT_MAP[stageId] || STAGE_AMBIENT_MAP[1];
+    const ambMap = state.characterId === "shira" ? STAGE_AMBIENT_MAP_SHIRA : STAGE_AMBIENT_MAP;
+    const src = (ambMap[stageId] || ambMap[1]) + ASSET_V;
     if (!src) return;
     const fullSrc = src + ASSET_V;
     const amb = state.ambientAudio;
