@@ -334,7 +334,7 @@
   function returnToStartScreen() {
     stopVoice();
     stopAmbient();
-    clearTimers();
+    clearDynamicTimers();
     hidePovHand();
     if (el.root) el.root.classList.add("on-start");
     el.hud.classList.add("hidden");
