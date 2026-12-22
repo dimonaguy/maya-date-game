@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>הדייט — סימולציית דייט POV קומית</title>
+  <title>סימולציית דייט</title>
   <meta name="description" content="בחר עם מי לצאת לדייט — מאיה, רוני או שירה — ונסה לשרוד 3 שלבים (מסעדה, בר ומסעדה בחוץ) בלי לחטוף 3 סטירות!" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="הדייט עם מאיה, רוני או שירה — סימולציית דייט POV" />
+  <meta property="og:title" content="סימולציית דייט" />
   <meta property="og:description" content="3 בחורות, 3 שלבים ו־3 חיים. תצליחו לשרוד את הדייט בלי לחטוף 3 סטירות?" />
   <meta property="og:url" content="https://maya-date-e26i.onrender.com/" />
   <meta property="og:image" content="https://maya-date-e26i.onrender.com/assets/bg/og_preview.jpg" />
@@ -20,6 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=13" />
+  <style>
+    .maya-home-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;margin-bottom:9px}
+    .maya-home-top .title-badge{justify-self:center;margin:0}
+    .maya-portal-return{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;touch-action:manipulation;justify-self:start}
+    .maya-portal-return:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .maya-portal-return:hover svg{filter:brightness(1.08)}
+    @media(max-width:360px){#start-screen .maya-home-top .title-badge{padding-inline:7px;font-size:.87rem}}
+  </style>
 </head>
 <body>
   <div id="game-root" class="game-root">
@@ -112,7 +120,10 @@
     <!-- Start Title Overlay with 3-Character Selector -->
     <div id="start-screen" class="overlay-screen">
       <div class="title-card start-selector-card">
-        <div class="title-badge">סימולציית דייט POV</div>
+        <div class="maya-home-top">
+          <a id="maya-portal-return" class="maya-portal-return" href="https://od-sivuv-arcade.pristinechar32.chatgpt.site/" aria-label="חזרה לפורטל המשחקים עוד סיבוב" title="חזרה לעוד סיבוב"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="12" fill="#d7fb69"/><path fill="#161524" d="M18 9h4v3h4v3h4v3h3v4h-4v10h-7v-8h-4v8h-7V22H7v-4h3v-3h4v-3h4z"/></svg></a>
+          <div class="title-badge">סימולציית דייט</div>
+        </div>
         <h1 id="start-title" class="game-title">בחר עם מי לצאת לדייט</h1>
         <p class="game-subtitle">
           כל אחת נראית חמודה ונורמלית לגמרי... רוב הזמן.<br />
