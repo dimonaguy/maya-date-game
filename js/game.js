@@ -25,7 +25,7 @@
   };
   const MIN_VISEME_HOLD_MS = 110;
 
-  const ASSET_V = "?v=12";
+  const ASSET_V = "?v=13";
   const CHARACTERS = {
     maya: {
       id: "maya",
