@@ -28,6 +28,35 @@
     .maya-portal-return:hover svg{filter:brightness(1.08)}
     @media(max-width:360px){#start-screen .maya-home-top .title-badge{padding-inline:7px;font-size:.87rem}}
   </style>
+  <style>
+    /* End-card controls remain visible together, including the arcade return. */
+    #end-screen{z-index:46;padding:8px}
+    #end-screen .end-card{max-width:560px;padding:16px 18px;max-height:none;overflow:visible}
+    #end-screen .title-badge{margin-bottom:5px;padding:3px 11px}
+    #end-screen .game-title{font-size:clamp(1.35rem,4.7vw,2rem);margin-bottom:5px;line-height:1.15}
+    #end-screen .game-subtitle{font-size:.95rem;line-height:1.3;margin-bottom:8px}
+    #end-screen .end-quote{font-size:.95rem;line-height:1.3;padding:7px 10px;margin-bottom:9px}
+    #end-screen .rules-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:9px}
+    #end-screen .rules-pills span{font-size:.8rem;line-height:1.2;padding:4px 5px}
+    #end-screen .end-share-box{padding:7px 8px;margin-bottom:8px}
+    #end-screen .share-label{font-size:.85rem;line-height:1.2;margin-bottom:5px}
+    #end-screen .share-btn-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    #end-screen .share-btn{min-width:0;width:100%;font-size:clamp(.72rem,3vw,.88rem);padding:6px 3px;min-height:34px;line-height:1.15;border-radius:8px}
+    .end-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+    #end-screen #btn-play-again{grid-column:1/-1;font-size:1rem;padding:9px 8px;min-height:40px}
+    #end-screen #btn-switch-char,.end-portal-return{display:flex;align-items:center;justify-content:center;margin:0;min-height:40px;padding:7px 5px;font-family:inherit;font-size:.95rem;font-weight:800;text-decoration:none;line-height:1.2;border-radius:11px}
+    .end-portal-return{background:#d7fb69;color:#161524;border:1px solid #d7fb69;touch-action:manipulation}
+    .end-portal-return:hover{filter:brightness(1.08)} .end-portal-return:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    @media(max-width:600px){#end-screen .end-card{padding:12px 10px} #end-screen .end-quote{font-size:.89rem}}
+    @media(max-height:480px) and (min-width:560px){
+      #end-screen .end-card{max-width:850px;display:grid;grid-template-columns:1.15fr 1fr;gap:5px 12px;align-items:start;padding:9px 12px}
+      #end-screen .title-badge{grid-column:1;justify-self:center;margin:0}
+      #end-screen .game-title,#end-screen .game-subtitle,#end-screen .end-quote{grid-column:1;margin:0}
+      #end-screen .rules-pills{grid-column:2;grid-row:1/3;margin:0}
+      #end-screen .end-share-box{grid-column:2;grid-row:3;margin:0}
+      #end-screen .end-actions{grid-column:2;grid-row:4;margin:0}
+    }
+  </style>
 </head>
 <body>
   <div id="game-root" class="game-root">
@@ -199,13 +228,16 @@
         <div class="end-share-box">
           <div class="share-label">שתפו את התוצאה עם חברים:</div>
           <div class="share-btn-row">
-            <a id="btn-end-wa" class="share-btn share-wa" href="#" target="_blank" rel="noopener noreferrer">💬 שתף ב־WhatsApp</a>
-            <a id="btn-end-fb" class="share-btn share-fb" href="#" target="_blank" rel="noopener noreferrer">📘 שתף בפייסבוק</a>
+            <a id="btn-end-wa" class="share-btn share-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            <a id="btn-end-fb" class="share-btn share-fb" href="#" target="_blank" rel="noopener noreferrer">📘 פייסבוק</a>
             <button id="btn-end-copy" class="share-btn share-copy" type="button">📋 העתק תוצאה</button>
           </div>
         </div>
-        <button id="btn-play-again" class="primary-btn">צא איתה שוב (אם יש לך אומץ) ↺</button>
-        <button id="btn-switch-char" class="secondary-share-btn switch-char-btn" type="button">💃 בחר בחורה אחרת</button>
+        <div class="end-actions">
+          <button id="btn-play-again" class="primary-btn">צא איתה שוב ↺</button>
+          <button id="btn-switch-char" class="secondary-share-btn switch-char-btn" type="button">בחר דייט אחר</button>
+          <a class="end-portal-return" href="https://od-sivuv-arcade.pristinechar32.chatgpt.site/">לעוד משחקים</a>
+        </div>
       </div>
     </div>
 
