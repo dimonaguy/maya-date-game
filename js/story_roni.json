@@ -279,6 +279,19 @@
           "next": "L4_MENU",
           "playerAudioId": "p_l3i_b",
           "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l3i_c",
+          "label": "זו סתם מאמנת פילאטיס, תירגעי, אין בזה כלום.",
+          "playerTts": "זו סתם מאמנת פילאטיס, תירגעי, אין בזה כלום.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l3i_b",
+          "reactText": "תירגעי?! אמרת לי תירגעי?! חטפת!",
+          "reactTts": "תֵּרָגְעִי?! אָמַרְתָּ לי תֵּרָגְעִי?! חָטַפְתָּ!",
+          "next": "L4_MENU",
+          "playerAudioId": "p_l3i_c",
+          "handGesture": "hand_shrug"
         }
       ]
     },
@@ -610,6 +623,19 @@
           "reactTts": "לא נעים?! מי שיש לו מה להסתיר מדבר ככה!",
           "next": "S2_L3_PAST",
           "playerAudioId": "p_s2_l2m_b",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s2_l2m_c",
+          "label": "למה את מציצה לי למסך? זה לא נעים.",
+          "playerTts": "למה אַתְּ מציצה לי למסך? זה לא נעים.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s2_l2m_b",
+          "reactText": "לא נעים?! מי שיש לו מה להסתיר מדבר ככה!",
+          "reactTts": "לא נעים?! מי שיש לו מה להסתיר מדבר ככה!",
+          "next": "S2_L3_PAST",
+          "playerAudioId": "p_s2_l2m_c",
           "handGesture": "hand_calm"
         }
       ]

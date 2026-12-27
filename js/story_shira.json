@@ -279,6 +279,19 @@
           "next": "L4_MENU",
           "playerAudioId": "p_l3i_b",
           "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l3i_c",
+          "label": "מרקורי בנסיגה? נו באמת, את מגזימה עם כל הסימנים האלה.",
+          "playerTts": "מרקורי בנסיגה? נו באמת, אַתְּ מגזימה עם כל הסימנים האלה.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l3i_b",
+          "reactText": "קורא לי מגזימה?! האינטואיציה שלי אף פעם לא טועה!",
+          "reactTts": "קורא לי מגזימה?! האינטואיציה שלי אף פעם לא טועה!",
+          "next": "L4_MENU",
+          "playerAudioId": "p_l3i_c",
+          "handGesture": "hand_shrug"
         }
       ]
     },
@@ -996,6 +1009,19 @@
           "reactTts": "אפס רומנטיקה! למה בכלל בָּאתָ לְדֵייט?!",
           "next": "S3_L3_NEIGHBOR",
           "playerAudioId": "p_s3_l2i_b",
+          "handGesture": "hand_calm"
+        },
+        {
+          "id": "c_s3_l2i_c",
+          "label": "כנראה סתם רוח קרה, לא כל צמרמורת היא סימן קוסמי.",
+          "playerTts": "כנראה סתם רוח קרה, לא כל צמרמורת היא סימן קוסמי.",
+          "isTrap": true,
+          "reactPose": "crazy",
+          "reactAudioId": "r_s3_l2i_b",
+          "reactText": "אפס רומנטיקה! למה בכלל באת לדייט?!",
+          "reactTts": "אפס רומנטיקה! למה בכלל בָּאתָ לְדֵייט?!",
+          "next": "S3_L3_NEIGHBOR",
+          "playerAudioId": "p_s3_l2i_c",
           "handGesture": "hand_calm"
         }
       ]

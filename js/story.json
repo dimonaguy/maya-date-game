@@ -226,6 +226,18 @@
           "next": "L4_MENU",
           "playerAudioId": "p_l3i_b",
           "handGesture": "hand_shrug"
+        },
+        {
+          "id": "c_l3i_c",
+          "label": "נופר מהמכללה? לא זוכר אותה. אבל לחפור ככה באינסטגרם זה קצת מוגזם.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l3i_b",
+          "reactText": "מוגזם?! קוראים לזה השקעה בקשר! אתה פשוט לא מעריך!",
+          "reactTts": "מֻגְזָם?! קוֹרְאִים לָזֶה הַשְׁקָעָה בַּקֶּשֶׁר! אַתָּה פָּשׁוּט לֹא מַעֲרִיךְ!",
+          "next": "L4_MENU",
+          "playerAudioId": "p_l3i_c",
+          "handGesture": "hand_shrug"
         }
       ],
       "thought": "2019?! היא גללה 7 שנים אחורה לפני המנה הראשונה...",
@@ -264,6 +276,19 @@
           "reactTts": "סוֹף סוֹף מִישֶׁהוּ שֶׁמֵּבִין עִנְיָן! אַזְמִין גַּם טִירָמִיסוּ.",
           "next": "L5_MOM",
           "playerAudioId": "p_l4m_b"
+        },
+        {
+          "id": "c_l4m_c",
+          "label": "אם את בדיאטה, סלט זה בחירה יותר חכמה מפסטה.",
+          "isTrap": true,
+          "reactPose": "offended",
+          "reactAudioId": "r_l4m_a",
+          "reactText": "סלט?! כלומר אתה רומז שאני צריכה לרזות?! לא מאמינה עליך!",
+          "reactTts": "סָלָט?! כְּלוֹמַר אַתָּה רוֹמֵז שֶׁאֲנִי צְרִיכָה לִרְזוֹת?! לֹא מַאֲמִינָה עָלֶיךָ!",
+          "next": "L5_BILL",
+          "playerAudioId": "p_l4m_c",
+          "handGesture": "hand_shrug",
+          "playerTts": "אם אַתְּ בדיאטה, סלט זה בחירה יותר חכמה מפסטה."
         }
       ],
       "thought": "׳אני נראית לך מלאה?׳ — השאלה הכי מסוכנת בהיסטוריה.",
